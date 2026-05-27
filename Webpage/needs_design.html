@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>N.E.E.D.S. Inc. Client Database</title>
+
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+  }
+
+  body {
+    background: #d3d3d3;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+
+  .top-bar {
+    background: #4a4a4a;
+    color: white;
+    padding: 12px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+    border-radius: 4px;
+    font-size: 12px;
+  }
+
+  .top-bar-left {
+    display: flex;
+    gap: 30px;
+  }
+
+  .dashboard {
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    width: 100%;
+  }
+
+  .header {
+    margin-bottom: 30px;
+  }
+
+  .logo {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 10px;
+    background: white;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  }
+
+  .title {
+    font-size: 24px;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 5px;
+  }
+
+  .subtitle {
+    font-size: 14px;
+    color: #555;
+    margin-bottom: 20px;
+  }
+
+  /* TOP ACTION BUTTONS */
+  .top-actions {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    margin-bottom: 40px;
+  }
+
+  .top-action-btn {
+    background: white;
+    padding: 40px 50px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    cursor: pointer;
+    transition: 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    min-width: 120px;
+    font-size: 13px;
+    font-weight: bold;
+    color: #333;
+  }
+
+  .top-action-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  }
+
+  .top-action-icon {
+    font-size: 30px;
+  }
+
+  /* MAIN GRID */
+  .main-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin-bottom: 50px;
+  }
+
+  /* LARGE BUTTONS */
+  .main-btn {
+    padding: 50px 30px;
+    border-radius: 12px;
+    text-align: center;
+    font-weight: bold;
+    color: white;
+    cursor: pointer;
+    transition: 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    font-size: 14px;
+    min-height: 160px;
+  }
+
+  .main-btn:hover {
+    transform: translateY(-5px);
+  }
+
+  .main-btn-icon {
+    font-size: 32px;
+  }
+
+  /* BUTTON COLORS */
+  .blue { background: #0052a3; }
+  .tan { background: #b8860b; }
+  .gray { background: #555555; }
+  .purple { background: #3a3639; }
+  .teal { background: #686f72; }
+  .yellow { background: #747269; }
+  .orange { background: #2c2a29; }
+  .magenta { background: #5c595c; }
+  .navy { background: #8888a3; }
+  .red { background: #7c6d6d; }
+  .green { background: #525552; }
+  .darkred { background: #817878; }
+
+  /* ACTIVITY CONTAINER */
+  .activity-container {
+    background: rgb(130, 138, 182);
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    margin-bottom: 40px;
+  }
+
+  .activity-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+
+  .activity-btn {
+    padding: 30px 20px;
+    border-radius: 8px;
+    font-weight: bold;
+    color: white;
+    cursor: pointer;
+    transition: 0.2s ease;
+    position: relative;
+    font-size: 13px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 140px;
+  }
+
+  .activity-btn:hover {
+    transform: translateY(-3px);
+  }
+
+  .badge {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background: #ffcc00;
+    color: black;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: bold;
+    border: 2px solid white;
+  }
+
+  .activity-icon {
+    font-size: 20px;
+  }
+
+  /* EXIT BUTTON */
+  .exit-btn {
+    background: #cc0000;
+    color: white;
+    padding: 20px 40px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    transition: 0.2s ease;
+    font-size: 15px;
+    display: inline-block;
+    margin-bottom: 30px;
+  }
+
+  .exit-btn:hover {
+    transform: translateY(-3px);
+  }
+
+  .exit-icon {
+    font-size: 20px;
+    margin-right: 8px;
+  }
+
+  /* FOOTER */
+  .footer {
+    text-align: center;
+    color: #333;
+    font-weight: bold;
+    font-size: 15px;
+    margin-top: 30px;
+  }
+
+  /* RESPONSIVENESS */
+  @media (max-width: 768px) {
+    .main-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .activity-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .top-actions {
+      flex-direction: column;
+    }
+  }
+
+  @media (max-width: 480px) {
+    body {
+      padding: 10px;
+    }
+
+    .main-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .activity-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .top-bar {
+      flex-direction: column;
+      gap: 10px;
+    }
+  }
+
+</style>
+</head>
+
+<body>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+  <div class="top-bar-left">
+    <span>Manage your account</span>
+    <span>WELCOME_ADMIN</span>
+  </div>
+  <div>Thu 2026-5-07</div>
+</div>
+
+<!-- DASHBOARD -->
+<div class="dashboard">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="logo">🍁</div>
+    <div class="title">Welcome to N.E.E.D.S. Inc. Client Database</div>
+  </div>
+
+  <!-- TOP ACTION BUTTONS -->
+  <div class="top-actions">
+    <div class="top-action-btn">
+      <div class="top-action-icon">📋</div>
+      <div>View Clients</div>
+    </div>
+    <div class="top-action-btn">
+      <div class="top-action-icon">🔍</div>
+      <div>Search Clients</div>
+    </div>
+    <div class="top-action-btn">
+      <div class="top-action-icon">🚩</div>
+      <div>Flag</div>
+    </div>
+  </div>
+
+  <!-- MAIN BUTTONS GRID -->
+  <div class="main-grid">
+    <div class="main-btn blue">
+      <div class="main-btn-icon">🔧</div>
+      <div>Administrator Toolbox</div>
+    </div>
+    <div class="main-btn tan">
+      <div class="main-btn-icon">📁</div>
+      <div>My Caseload</div>
+    </div>
+    <div class="main-btn gray">
+      <div class="main-btn-icon">📝</div>
+      <div>NOTES<br>Add EP Note</div>
+    </div>
+    <div class="main-btn gray">
+      <div class="main-btn-icon">📝</div>
+      <div>Add SWIS Note</div>
+    </div>
+    <div class="main-btn purple">
+      <div class="main-btn-icon">👥</div>
+      <div>Manage<br>Portal</div>
+    </div>
+    <div class="main-btn teal">
+      <div class="main-btn-icon">⚙️</div>
+      <div>Admin<br>Portal</div>
+    </div>
+  </div>
+
+  <!-- ACTIVITY SECTION -->
+  <div class="activity-container">
+    <div class="activity-grid">
+      <div class="activity-btn yellow">
+        <span class="badge">📊</span>
+        <div class="activity-icon">📊</div>
+        Activity Tracking
+      </div>
+      <div class="activity-btn orange">
+        <span class="badge">0</span>
+        <div class="activity-icon">📋</div>
+        DOC Check
+      </div>
+      <div class="activity-btn magenta">
+        <span class="badge">37</span>
+        <div class="activity-icon">✓</div>
+        SWIS DOC Check
+      </div>
+      <div class="activity-btn orange">
+        <span class="badge">14</span>
+        <div class="activity-icon">✓</div>
+        Follow up Review
+      </div>
+      <div class="activity-btn navy">
+        <span class="badge">9</span>
+        <div class="activity-icon">📄</div>
+        ESWIS DOC
+      </div>
+      <div class="activity-btn red">
+        <span class="badge">⭐</span>
+        <div class="activity-icon">⭐</div>
+        RAMP
+      </div>
+      <div class="activity-btn green">
+        <span class="badge">5</span>
+        <div class="activity-icon">✓</div>
+        EP Track
+      </div>
+      <div class="activity-btn darkred">
+        <span class="badge">28</span>
+        <div class="activity-icon">📋</div>
+        EP Referral
+      </div>
+    </div>
+  </div>
+
+  <!-- EXIT BUTTON -->
+  <div style="text-align: center;">
+    <div class="exit-btn">
+      <span class="exit-icon">❌</span> EXIT
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    Currently 5 Staffs Are In Database
+  </div>
+
+</div>
+
+</body>
+</html>

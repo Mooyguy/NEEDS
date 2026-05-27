@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>N.E.E.D.S. Inc. — Design 1: Cyberpunk Glass</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --neon-cyan: #00f5ff;
+    --neon-pink: #ff006e;
+    --neon-gold: #ffd60a;
+    --bg-dark: #05203b;
+    --glass: rgba(18, 129, 133, 0.05);
+    --glass-border: rgba(0, 245, 255, 0.2);
+    --text: #e0f7fa;
+    --text-dim: rgba(224,247,250,0.5);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: 'Rajdhani', sans-serif;
+    background: var(--bg-dark);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+  }
+  body::before {
+    content:'';
+    position:fixed;
+    inset:0;
+    background:
+      radial-gradient(ellipse 80% 50% at 20% 20%, rgba(0,245,255,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 40% at 80% 80%, rgba(255,0,110,0.07) 0%, transparent 60%);
+    pointer-events:none;
+    z-index:0;
+  }
+  body::after {
+    content:'';
+    position:fixed;
+    inset:0;
+    background-image:
+      linear-gradient(rgba(0,245,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,245,255,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events:none;
+    z-index:0;
+  }
+
+  .wrapper { position:relative; z-index:1; max-width:1100px; margin:0 auto; padding:20px; }
+
+  /* TOP BAR */
+  .topbar {
+    display:flex; align-items:center; justify-content:space-between;
+    padding: 12px 24px;
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: 4px;
+    margin-bottom: 24px;
+    backdrop-filter: blur(10px);
+    position:relative;
+    overflow:hidden;
+  }
+  .topbar::before {
+    content:''; position:absolute; left:0; top:0; bottom:0; width:3px;
+    background: linear-gradient(180deg, var(--neon-cyan), var(--neon-pink));
+  }
+  .topbar-left { display:flex; align-items:center; gap:16px; }
+  .topbar-logo { font-family:'Share Tech Mono'; font-size:22px; color:var(--neon-cyan); letter-spacing:4px; text-shadow: 0 0 20px var(--neon-cyan); }
+  .topbar-sub { font-size:11px; color:var(--text-dim); letter-spacing:2px; text-transform:uppercase; }
+  .topbar-right { display:flex; align-items:center; gap:24px; }
+  .topbar-stat { text-align:right; }
+  .topbar-stat .val { font-size:13px; color:var(--neon-cyan); font-family:'Share Tech Mono'; }
+  .topbar-stat .lbl { font-size:10px; color:var(--text-dim); text-transform:uppercase; letter-spacing:1px; }
+  .user-pill {
+    padding: 6px 16px; border-radius:2px;
+    background: rgba(0,245,255,0.1);
+    border: 1px solid var(--neon-cyan);
+    color: var(--neon-cyan);
+    font-family:'Share Tech Mono'; font-size:12px;
+    text-shadow: 0 0 10px var(--neon-cyan);
+    box-shadow: 0 0 15px rgba(0,245,255,0.15);
+  }
+  .date-chip { font-family:'Share Tech Mono'; font-size:12px; color:var(--text-dim); }
+
+  /* SECTION LABEL */
+  .section-label {
+    font-family:'Share Tech Mono'; font-size:11px; color:var(--neon-cyan);
+    letter-spacing:3px; text-transform:uppercase;
+    margin-bottom:12px; padding-left:4px;
+    opacity:0.7;
+  }
+
+  /* PRIMARY ACTIONS */
+  .primary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .primary-card {
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: 4px;
+    padding: 28px 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position:relative; overflow:hidden;
+    backdrop-filter: blur(10px);
+  }
+  .primary-card::before {
+    content:''; position:absolute; inset:-1px;
+    background: linear-gradient(135deg, var(--neon-cyan), transparent 60%);
+    opacity:0; transition: opacity 0.3s;
+    border-radius:4px;
+  }
+  .primary-card:hover::before { opacity:0.15; }
+  .primary-card:hover {
+    border-color: var(--neon-cyan);
+    box-shadow: 0 0 30px rgba(0,245,255,0.15), inset 0 0 30px rgba(0,245,255,0.05);
+    transform: translateY(-2px);
+  }
+  .primary-card .icon {
+    font-size:32px; margin-bottom:10px;
+    filter: drop-shadow(0 0 8px currentColor);
+  }
+  .primary-card .label {
+    font-size:14px; font-weight:600; letter-spacing:2px;
+    text-transform:uppercase; color:var(--text);
+  }
+
+  /* SECONDARY GRID */
+  .secondary-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .sec-card {
+    padding: 20px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s;
+    position:relative; overflow:hidden;
+    border: 1px solid transparent;
+  }
+  .sec-card.blue {
+    background: linear-gradient(135deg, rgba(0,80,255,0.25), rgba(0,30,100,0.3));
+    border-color: rgba(0,120,255,0.4);
+  }
+  .sec-card.orange {
+    background: linear-gradient(135deg, rgba(255,140,0,0.25), rgba(120,60,0,0.3));
+    border-color: rgba(255,140,0,0.4);
+  }
+  .sec-card.notes-group { display:flex; flex-direction:column; gap:8px; }
+  .sec-card:hover { transform:translateY(-2px); }
+  .sec-card .card-title { font-size:16px; font-weight:700; letter-spacing:2px; text-transform:uppercase; margin-top:6px; }
+  .sec-card .card-icon { font-size:24px; }
+
+  .notes-card {
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: 4px;
+    display:flex; flex-direction:column; gap:8px;
+    padding: 16px;
+    backdrop-filter: blur(10px);
+  }
+  .notes-card .ntitle { font-size:12px; color:var(--neon-cyan); letter-spacing:2px; margin-bottom:4px; }
+  .note-btn {
+    padding: 8px 12px; border-radius:3px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    color:var(--text); font-size:12px; cursor:pointer;
+    transition: all 0.2s; text-align:left;
+    font-family: 'Rajdhani'; letter-spacing:1px;
+  }
+  .note-btn:hover { border-color:var(--neon-cyan); background:rgba(0,245,255,0.08); }
+
+  .portal-col { display:flex; flex-direction:column; gap:12px; }
+  .portal-card {
+    flex:1; padding:16px 20px; border-radius:4px; cursor:pointer;
+    transition: all 0.3s; text-align:center;
+    font-size:13px; font-weight:700; letter-spacing:2px; text-transform:uppercase;
+  }
+  .portal-card.purple {
+    background: linear-gradient(135deg, rgba(140,0,255,0.3), rgba(60,0,120,0.3));
+    border: 1px solid rgba(160,0,255,0.5);
+    color: #d4a0ff;
+  }
+  .portal-card.teal {
+    background: linear-gradient(135deg, rgba(0,180,180,0.3), rgba(0,70,80,0.3));
+    border: 1px solid rgba(0,200,200,0.5);
+    color: #80ffff;
+  }
+  .portal-card:hover { transform:translateY(-2px); filter:brightness(1.2); }
+
+  /* ACTIVITY STRIP */
+  .activity-section { margin-bottom: 24px; }
+  .activity-strip {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+    padding: 16px;
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: 4px;
+    backdrop-filter: blur(10px);
+  }
+  .act-btn {
+    padding: 12px 8px;
+    border-radius: 3px;
+    text-align: center;
+    cursor:pointer;
+    transition: all 0.3s;
+    border: 1px solid transparent;
+    position:relative;
+  }
+  .act-btn .act-label { font-size:11px; letter-spacing:1px; text-transform:uppercase; margin-top:4px; font-weight:600; }
+  .act-btn .badge {
+    position:absolute; top:-6px; right:-6px;
+    width:20px; height:20px;
+    border-radius:50%; font-size:10px; font-family:'Share Tech Mono';
+    display:flex; align-items:center; justify-content:center;
+    font-weight:700;
+  }
+  .act-btn.red { background:rgba(220,30,30,0.2); border-color:rgba(220,50,50,0.4); color:#ff8080; }
+  .act-btn.red .badge { background:#cc0000; color:#fff; }
+  .act-btn.purple2 { background:rgba(140,0,200,0.2); border-color:rgba(160,0,220,0.4); color:#d080ff; }
+  .act-btn.purple2 .badge { background:#8800cc; color:#fff; }
+  .act-btn.navy { background:rgba(0,40,120,0.3); border-color:rgba(0,60,180,0.4); color:#80a8ff; }
+  .act-btn.navy .badge { background:#0033aa; color:#fff; }
+  .act-btn.dark { background:rgba(20,20,40,0.4); border-color:rgba(60,60,100,0.4); color:#8888bb; }
+  .act-btn.dark .badge { background:#333355; color:#fff; }
+  .act-btn.star { background:rgba(180,120,0,0.2); border-color:rgba(220,160,0,0.4); color:var(--neon-gold); }
+  .act-btn.star .badge { background:#aa7700; color:#fff; }
+  .act-btn.green { background:rgba(0,160,60,0.2); border-color:rgba(0,200,80,0.4); color:#80ffaa; }
+  .act-btn.green .badge { background:#007730; color:#fff; }
+  .act-btn.teal2 { background:rgba(0,120,140,0.2); border-color:rgba(0,160,180,0.4); color:#80e0ff; }
+  .act-btn.teal2 .badge { background:#005566; color:#fff; }
+  .act-btn.darkblue { background:rgba(10,20,80,0.4); border-color:rgba(20,40,140,0.4); color:#6688cc; }
+  .act-btn.darkblue .badge { background:#0d1a55; color:#fff; }
+  .act-btn:hover { transform:translateY(-2px); filter:brightness(1.3); }
+
+  /* EXIT */
+  .exit-zone { display:flex; align-items:center; justify-content:space-between; }
+  .status-bar {
+    font-family:'Share Tech Mono'; font-size:13px;
+    color:var(--neon-cyan); opacity:0.8;
+    letter-spacing:2px;
+  }
+  .status-bar span { color:var(--neon-pink); font-weight:700; }
+  .exit-btn {
+    padding:12px 36px; background:transparent;
+    border: 2px solid var(--neon-pink);
+    color: var(--neon-pink); font-family:'Rajdhani';
+    font-size:16px; font-weight:700; letter-spacing:4px;
+    text-transform:uppercase; cursor:pointer;
+    transition: all 0.3s;
+    text-shadow: 0 0 10px var(--neon-pink);
+    box-shadow: 0 0 20px rgba(255,0,110,0.15);
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+  }
+  .exit-btn:hover {
+    background: rgba(255,0,110,0.15);
+    box-shadow: 0 0 40px rgba(255,0,110,0.4);
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeInUp { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
+  .wrapper > * { animation: fadeInUp 0.5s ease both; }
+  .wrapper > *:nth-child(1) { animation-delay:0s; }
+  .wrapper > *:nth-child(2) { animation-delay:0.1s; }
+  .wrapper > *:nth-child(3) { animation-delay:0.2s; }
+  .wrapper > *:nth-child(4) { animation-delay:0.3s; }
+  .wrapper > *:nth-child(5) { animation-delay:0.4s; }
+  .wrapper > *:nth-child(6) { animation-delay:0.5s; }
+
+  @keyframes pulse-glow {
+    0%, 100% { text-shadow: 0 0 20px var(--neon-cyan); }
+    50% { text-shadow: 0 0 40px var(--neon-cyan), 0 0 60px rgba(0,245,255,0.5); }
+  }
+  .topbar-logo { animation: pulse-glow 3s ease-in-out infinite; }
+</style>
+</head>
+<body>
+<div class="wrapper">
+
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div class="topbar-left">
+      <div>
+        <div class="topbar-logo">N.E.E.D.S.</div>
+        <div class="topbar-sub">Client Database System</div>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <div class="topbar-stat">
+        <div class="val">THU 2026-5-07</div>
+        <div class="lbl">System Date</div>
+      </div>
+      <div class="user-pill">⬡ ADMIN</div>
+      <div class="topbar-stat">
+        <div class="val">● ONLINE</div>
+        <div class="lbl">Manage Account</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRIMARY ACTIONS -->
+  <div>
+    <div class="section-label">▸ Primary Operations</div>
+    <div class="primary-grid">
+      <div class="primary-card">
+        <div class="icon" style="color:var(--neon-cyan)">◫</div>
+        <div class="label">View Clients</div>
+      </div>
+      <div class="primary-card">
+        <div class="icon" style="color:var(--neon-cyan)">⌕</div>
+        <div class="label">Search Clients</div>
+      </div>
+      <div class="primary-card">
+        <div class="icon" style="color:var(--neon-pink)">⚑</div>
+        <div class="label">Flag</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECONDARY TOOLS -->
+  <div>
+    <div class="section-label">▸ Tools & Portals</div>
+    <div class="secondary-grid">
+      <div class="sec-card blue">
+        <div class="card-icon">✕</div>
+        <div class="card-title">Administrator Toolbox</div>
+      </div>
+      <div class="sec-card orange">
+        <div class="card-icon">≡</div>
+        <div class="card-title">My Caseload</div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:12px;">
+        <div class="notes-card">
+          <div class="ntitle">▸ NOTES</div>
+          <div class="note-btn">+ Add EP Note</div>
+          <div class="note-btn">+ Add SWIS Note</div>
+        </div>
+        <div class="portal-col">
+          <div class="portal-card purple">Manage r Portal</div>
+          <div class="portal-card teal">Admin Portal</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ACTIVITY TRACKING -->
+  <div class="activity-section">
+    <div class="section-label">▸ Activity Tracking</div>
+    <div class="activity-strip">
+      <div class="act-btn red"><div class="badge">0</div><div style="font-size:16px">📄</div><div class="act-label">DOC Check</div></div>
+      <div class="act-btn purple2"><div class="badge">37</div><div style="font-size:16px">📋</div><div class="act-label">SWIS DOC</div></div>
+      <div class="act-btn navy"><div class="badge">14</div><div style="font-size:16px">📎</div><div class="act-label">Follow Up Review</div></div>
+      <div class="act-btn dark"><div class="badge">0</div><div style="font-size:16px">📊</div><div class="act-label">ESWIS DOC</div></div>
+      <div class="act-btn star"><div class="badge">1</div><div style="font-size:16px">★</div><div class="act-label">RAMP</div></div>
+    </div>
+    <div class="activity-strip" style="margin-top:10px; grid-template-columns:repeat(3,1fr);">
+      <div class="act-btn green"><div class="badge">46</div><div style="font-size:16px">📈</div><div class="act-label">EP Track</div></div>
+      <div class="act-btn teal2"><div class="badge">28</div><div style="font-size:16px">↗</div><div class="act-label">EP Referral</div></div>
+      <div class="act-btn darkblue"><div class="badge">6</div><div style="font-size:16px">🌉</div><div class="act-label">Bridge</div></div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="exit-zone">
+    <div class="status-bar">Currently <span>5</span> Staffs Are In Database</div>
+    <button class="exit-btn">⏻ EXIT</button>
+  </div>
+
+</div>
+</body>
+</html>

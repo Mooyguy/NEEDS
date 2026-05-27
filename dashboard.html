@@ -1,0 +1,252 @@
+<{include file="menu.html"}>
+
+<style>
+.department-card {
+  border: 1px solid #ddd;
+  transition: all 0.2s ease;
+  text-decoration: none !important;
+}
+
+.department-card:hover {
+  background-color: #f8f9fa;
+  border-color: #007bff;
+  box-shadow: 0 0 8px rgba(0, 123, 255, 0.6); 
+}
+
+.department-card.active {
+  background-color: #007bff;
+  color: white;
+  border-color: #007bff;
+ 
+}
+
+table.dataTable tbody tr:hover {
+  background-color: #f2f2f2; 
+}
+
+/* Legend */
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 14px;
+  color: #444;
+}
+.legend-color-box {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+/* Table improvements */
+#dataTable thead th {
+  background-color: #f0f4ff;
+  color: #2c3e50;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  border-bottom: 2px solid #d0d9f0;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+#dataTable tbody td {
+  font-size: 14px;
+  vertical-align: middle;
+  padding: 10px 12px;
+  color: #333;
+}
+#dataTable tfoot th {
+  background-color: #f8f9fa;
+  font-size: 13px;
+  color: #555;
+}
+
+/* Scheduled pill */
+.schedule-pill {
+  display: inline-block;
+  background-color: #e8f0fe;
+  color: #1a56db;
+  border: 1px solid #c3d4fc;
+  border-radius: 2px;
+  padding: 3px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.schedule-pill.off {
+  background-color: #fde8e8;
+  color: #c0392b;
+  border-color: #f5c6c6;
+}
+
+/* Employee name */
+.employee-name {
+  font-weight: 600;
+  color: #2c3e50;
+}
+
+/* Department badge */
+.dept-badge {
+  display: inline-block;
+  background-color: none;
+  color: #14251d;
+  border: none;
+  border-radius: 2px;
+  padding: 3px 10px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* Remark text */
+.remark-cell {
+  font-size: 13px;
+  color: #555;
+  line-height: 1.6;
+}
+
+/* Search Box Styling */
+.search-container {
+  margin-bottom: 20px;
+  position: relative;
+  display: inline-block;
+  width: 100%;
+  max-width: 400px;
+}
+
+.search-container i {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #6c757d;
+  font-size: 16px;
+  pointer-events: none;
+}
+
+#searchInput {
+  width: 100%;
+  padding: 10px 12px 10px 40px;
+  border: 2px solid #ddd;
+  border-radius: 6px;
+  font-size: 14px;
+  transition: all 0.3s ease;
+  font-family: Arial, sans-serif;
+}
+
+#searchInput:focus {
+  outline: none;
+  border-color: #007bff;
+  box-shadow: 0 0 6px rgba(0, 123, 255, 0.3);
+}
+
+/* Hide DataTable built-in search */
+.dataTables_filter {
+  display: none !important;
+}
+
+.dataTables_wrapper .dataTables_length {
+  margin-bottom: 15px;
+}
+</style>
+
+                <!-- Begin Page Content -->
+                <div class="container-fluid">
+
+                    <!-- Page Heading -->
+                    <h1 class="h3 mb-2 text-gray-800">Dashboard <{$date_title}></h1>
+                    <p class="mb-4">&nbsp;</p>
+
+                    <!-- DataTales Example -->
+                    <div class="card shadow mb-4">
+                        <div class="card-header py-3">
+                            <h6 class="m-0 font-weight-bold text-primary"></h6>
+                        </div>
+						
+                        <div class="card-body">
+                            <!--legend--->
+                          <div class="legend">
+                            <div class="legend-item"><div class="legend-color-box" style="background:<{$leave_color[1]}>"></div>Vacation</div>
+                            <div class="legend-item"><div class="legend-color-box" style="background:<{$leave_color[2]}>"></div>Sick</div>
+                            <div class="legend-item"><div class="legend-color-box" style="background:<{$leave_color[3]}>"></div>Family Day</div>
+
+                          </div>
+
+                          <!-- Search Box -->
+                          <div class="search-container">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="searchInput" placeholder="Search employees, department, or remarks...">
+                          </div>
+
+                            <div class="table-responsive">
+                                <table class=" display hover table table-bordered" id="dataTable" width="100%" cellspacing="0">
+                                    <thead>
+                                        <tr>
+                                            <th width="10%"><i class="fas fa-clock"></i> Scheduled </th>
+											<th width="20%"><i class="fas fa-user"></i> Employees</th>
+                                            <th width="20%"><i class="fas fa-building"></i> Department  </th>
+                                            <th width="50%"><i class="fas fa-comment"></i> Remark</th>
+                                    </thead>
+                                    <tfoot>
+                                        <tr>
+                                          <th><i class="fas fa-clock"></i> Scheduled </th>
+											<th><i class="fas fa-user"></i> Employees</th>
+                                            <th><i class="fas fa-building"></i> Department  </th>
+                                            <th><i class="fas fa-comment"></i> Remark</th>
+
+										</tr>
+                                    </tfoot>
+                                    <tbody>
+									<{section name=list loop=$attendance_array}>
+                                        <tr <{if $attendance_array[list].leave_id > 0 || $attendance_array[list].isoff eq 1}>style="background-color:<{$attendance_array[list].Hbgcolor}>"<{/if}>>
+                                            
+                                            <td>
+											<{if $attendance_array[list].isoff eq 1}>
+												<span class="schedule-pill off">OFF</span>
+											<{elseif $attendance_array[list].start_time neq '' && $attendance_array[list].end_time neq ''}>
+												<span class="schedule-pill"><{$attendance_array[list].start_time}> - <{$attendance_array[list].end_time}></span>
+											<{/if}>
+											</td>
+											
+											<td><i class="fas fa-user" style="color:#6c757d;margin-right:5px;"></i><span class="employee-name"><{$attendance_array[list].firstname}> <{$attendance_array[list].lastname}></span></td>
+											<td><span class="dept-badge"><{$attendance_array[list].department_name}></span></td>
+                                            
+<td class="remark-cell">
+                                              <{if $attendance_array[list].remark neq ''}><{$attendance_array[list].remark}><br><{/if}>
+												<{if $attendance_array[list].leave_id > 0}>
+													<{$attendance_array[list].leave_name}>
+													<{if $attendance_array[list].leave_hours> 0}><{$attendance_array[list].leave_hours}> hours<{/if}>
+												<{/if}>
+												<{if $attendance_array[list].isremote eq 1}>	
+													<{$attendance_array[list].remote}>			
+												<{/if}>												
+											</td>
+											
+											                                       </tr>
+									<{/section}>
+                                        
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+</div></div>
+<script>
+var table = $('#dataTable').DataTable({
+	  paging: false,
+	  order:[]
+});
+
+// Connect custom search input to DataTable search
+$('#searchInput').on('keyup', function() {
+  table.search(this.value).draw();
+});
+</script>
+ <{include file="footer.html"}>

@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Client Profile Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="client-dashboard-desktop.css">
+
+</head>
+
+<body>
+    <!-- Top Navigation Bar -->
+    <div class="top-navbar">
+        <div class="navbar-inner">
+            <div class="navbar-left">
+                <div class="navbar-logo">N.E.E.D.S</div>
+                <h1 class="navbar-title">Clients Profile Dashboard</h1>
+            </div>
+            <div class="navbar-search">
+                <input type="text" id="globalSearch" placeholder="Unified Global Search" onkeyup="performGlobalSearch()">
+                <div id="searchDropdown" class="search-dropdown"></div>
+            </div>
+            <div class="navbar-right">
+                <div class="navbar-user">
+                    <div class="navbar-avatar">👤</div>
+                    <div class="navbar-user-info">
+                        <span class="navbar-username">Hank Tseng</span>
+                        <span class="navbar-role">SWIS</span>
+                    </div>
+                </div>
+                <div class="navbar-notification">1</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="dashboard">
+        <!-- Header Card -->
+        <div class="header-card">
+            <div class="avatar">CS</div>
+            <div class="header-info">
+                <h1>Cullen Silva</h1>
+                <div class="header-meta">
+                    <span>📄 File #4</span>
+                    <span>🆔 UCI: 12345676</span>
+                    <span>📅 DOB: 2006-09-04</span>
+                    <span>👤 Age: 19</span>
+                </div>
+            </div>
+            <div class="status-badges">
+                <div class="badge complete">✓ Form complete</div>
+                <div class="badge pending">⚠ PR expires 2020-10-05</div>
+            </div>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <div class="nav-tabs">
+            <button class="nav-tab active" onclick="switchTab(event, 'personal')">Personal Details</button>
+            <button class="nav-tab" onclick="switchTab(event, 'family')">Family Members</button>
+            <button class="nav-tab" onclick="switchTab(event, 'health')">Health & Allergies</button>
+            <button class="nav-tab" onclick="switchTab(event, 'consents')">Consents</button>
+        </div>
+
+        <!-- Personal Details Tab -->
+        <div id="personal" class="tab-content active">
+            <div class="personal-details-wrapper">
+                <!-- LEFT SIDEBAR -->
+                <div class="left-sidebar">
+                    <div class="sidebar-title">📋 Actions</div>
+                    <button class="sidebar-button" onclick="alert('Data entry check opened')">📊 Data Entry
+                        Check</button>
+                    <button class="sidebar-button" onclick="alert('New data entry form opened')">➕ New Data
+                        Entry</button>
+                    <button class="sidebar-button" onclick="alert('Export started')">📥 Export Record</button>
+                    <button class="sidebar-button" onclick="alert('Employment referral opened')">💼 Employment
+                        Referral</button>
+                </div>
+
+                <!-- MAIN CONTENT AREA -->
+                <div class="main-content-area">
+                    <!-- PERSONAL DETAILS SECTION -->
+                    <div class="section">
+                        <div class="section-title">👤 Personal details</div>
+
+                        <div class="form-grid">
+                            <div class="form-field">
+                                <div class="form-label">First language</div>
+                                <div class="form-value">Arabic</div>
+                            </div>
+
+                            <div class="form-field">
+                                <div class="form-label">Other languages</div>
+                                <div class="form-value">Hindi, English</div>
+                            </div>
+                            <div class="form-field">
+                                <div class="form-label">Official language preference</div>
+                                <div class="form-value">English</div>
+                            </div>
+                        </div>
+
+                        <div class="form-grid">
+                            <div class="form-field">
+                                <div class="form-label">Referred by</div>
+                                <div class="form-value">School Settlement Provider</div>
+                            </div>
+                            <div class="form-field">
+                                <div class="form-label">Address</div>
+                                <div class="form-value">123 Main Street, Winnipeg, MB</div>
+                            </div>
+
+                            <div class="form-field">
+                                <div class="form-label">Immigration Status</div>
+                                <div class="form-value">BVOR</div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- CONTACT SECTION -->
+                    <div style="margin-bottom: 24px;">
+                        <div
+                            style="font-size: 16px; font-weight: 600; color: #222; margin-bottom: 16px; display: flex; align-items: center; gap: 8px;">
+                            📞 Contact</div>
+
+                        <div class="form-grid">
+                            <div class="form-field">
+                                <div class="form-label">Email</div>
+                                <div class="form-value">cullen.silva@email.com</div>
+                            </div>
+                            <div class="form-field">
+                                <div class="form-label">Phone number</div>
+                                <div class="form-value">(555) 345-6789</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- EDUCATION SECTION -->
+                    <div style="margin-bottom: 24px;">
+                        <div
+                            style="font-size: 16px; font-weight: 600; color: #222; margin-bottom: 16px; display: flex; align-items: center; gap: 8px;">
+                            🎓 Education</div>
+
+                        <table style="width: 100%; border-collapse: collapse; background: white;">
+                            <thead style="background: #f5f5f5; border-bottom: 2px solid #e0e0e0;">
+                                <tr>
+                                    <th
+                                        style="padding: 12px 16px; text-align: left; font-size: 12px; font-weight: 600; color: #999; text-transform: uppercase; letter-spacing: 0.5px;">
+                                        School Name</th>
+                                    <th
+                                        style="padding: 12px 16px; text-align: left; font-size: 12px; font-weight: 600; color: #999; text-transform: uppercase; letter-spacing: 0.5px;">
+                                        Grade/Year</th>
+                                    <th
+                                        style="padding: 12px 16px; text-align: left; font-size: 12px; font-weight: 600; color: #999; text-transform: uppercase; letter-spacing: 0.5px;">
+                                        Start Date</th>
+                                    <th
+                                        style="padding: 12px 16px; text-align: left; font-size: 12px; font-weight: 600; color: #999; text-transform: uppercase; letter-spacing: 0.5px;">
+                                        Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td
+                                        style="padding: 12px 16px; font-size: 13px; color: #222; border-bottom: 1px solid #f0f0f0;">
+                                        Churchill High School</td>
+                                    <td
+                                        style="padding: 12px 16px; font-size: 13px; color: #222; border-bottom: 1px solid #f0f0f0;">
+                                        Grade 12</td>
+                                    <td
+                                        style="padding: 12px 16px; font-size: 13px; color: #222; border-bottom: 1px solid #f0f0f0;">
+                                        2022-09-01</td>
+                                    <td
+                                        style="padding: 12px 16px; font-size: 13px; color: #222; border-bottom: 1px solid #f0f0f0;">
+                                        Current School</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <!-- OTHER DETAILS SECTION  -->
+                    <div style="margin-bottom: 24px;">
+                        <div
+                            style="font-size: 16px; font-weight: 600; color: #222; margin-bottom: 16px; display: flex; align-items: center; gap: 8px;">
+                            📋 Other details</div>
+
+                        <div class="form-grid">
+                            <div class="form-field">
+                                <div class="form-label">Immigration Status</div>
+                                <div class="form-value">BVOR</div>
+                            </div>
+                            <div class="form-field">
+                                <div class="form-label">Referral status</div>
+                                <div class="form-value">Referred</div>
+                            </div>
+                            <div class="form-field">
+                                <div class="form-label">Country of origin</div>
+                                <div class="form-value">India</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CONSENT SECTION -->
+                    <div style="margin-bottom: 24px;">
+                        <div
+                            style="font-size: 16px; font-weight: 600; color: #222; margin-bottom: 16px; display: flex; align-items: center; gap: 8px;">
+                            ✓ Consent</div>
+
+                        <div class="form-grid">
+                            <div class="form-field">
+                                <div class="form-label">Consent provided by</div>
+                                <div class="form-value">Maggie Silva (Parent/Guardian)</div>
+                            </div>
+                            <div class="form-field">
+                                <div class="form-label">Consent date</div>
+                                <div class="form-value">2024-05-15</div>
+                            </div>
+                            <div class="form-field">
+                                <div class="form-label">Consent method</div>
+                                <div class="form-value">In-person</div>
+                            </div>
+                        </div>
+
+                        <div class="consent-grid" style="margin-top: 12px;">
+                            <div class="consent-item">
+                                <span class="consent-label">Exchange of information</span>
+                                <div class="consent-toggle">✓</div>
+                            </div>
+                            <div class="consent-item">
+                                <span class="consent-label">Media & publication</span>
+                                <div class="consent-toggle">✓</div>
+                            </div>
+                            <div class="consent-item">
+                                <span class="consent-label">Medical consent</span>
+                                <div class="consent-toggle">✓</div>
+                            </div>
+                            <div class="consent-item">
+                                <span class="consent-label">Field trip consent</span>
+                                <div class="consent-toggle">✓</div>
+                            </div>
+                            <div class="consent-item">
+                                <span class="consent-label">General consent</span>
+                                <div class="consent-toggle">✓</div>
+                            </div>
+                            <div class="consent-item">
+                                <span class="consent-label">Newsletter consent</span>
+                                <div class="consent-toggle">✓</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FAMILY MEMBER SEARCH SECTION -->
+                    <div class="family-search-section">
+                        <div class="search-title">🔍 Search Family Member</div>
+                        <div class="search-input-group">
+                            <input type="text" id="familySearchInput" class="search-input"
+                                placeholder="Search by name or Client ID (e.g., CID-0001)">
+                            <button class="search-button" onclick="searchFamilyMember()">Search</button>
+                        </div>
+                        <div id="searchResults" class="search-results"></div>
+                    </div>
+
+                    <!-- MEMBER PROFILE RESULT -->
+                    <div id="memberProfile" class="member-profile-result"></div>
+
+                    <!-- NOTES SECTION -->
+                    <div class="note-box">
+                        <div class="note-label">📝 Notes</div>
+                        <div style="font-size: 12px; color: #999; margin-bottom: 12px;" id="selectedMemberInfo">For the
+                            current client (Cullen Silva)</div>
+                        <textarea id="memberNotes" class="note-textarea"
+                            placeholder="Add notes for this family member..."></textarea>
+                        <button class="save-note-btn" onclick="saveMemberNote()">💾 Save Note</button>
+                    </div>
+                </div>
+
+                <!-- RIGHT SIDEBAR -->
+                <div class="right-sidebar">
+                    <div class="contacts-wrapper">
+                        <!-- MAIN CONTACT CARD -->
+                        <div class="contact-card">
+                            <div class="contact-card-title">👥 Main Contact</div>
+                            <div class="contact-item">
+                                <div class="contact-role">Mother</div>
+                                <div class="contact-name">Maggie Silva</div>
+                                <div class="contact-detail-label">Phone</div>
+                                <div class="contact-detail">(555) 123-4567</div>
+                                <div class="contact-detail-label">Email</div>
+                                <div class="contact-detail">maggie.silva@email.com</div>
+                            </div>
+                            <div class="contact-item">
+                                <div class="contact-role">Father</div>
+                                <div class="contact-name">Greg Silva</div>
+                                <div class="contact-detail-label">Phone</div>
+                                <div class="contact-detail">(555) 234-5678</div>
+                                <div class="contact-detail-label">Email</div>
+                                <div class="contact-detail">greg.silva@email.com</div>
+                            </div>
+                        </div>
+
+                        <!-- EMERGENCY CONTACT CARD -->
+                        <div class="contact-card">
+                            <div class="contact-card-title">🚨 Emergency Contact</div>
+                            <div class="contact-item">
+                                <div class="contact-role">Contact name</div>
+                                <div class="contact-name">Rachel Silva</div>
+                                <div class="contact-detail-label">Relationship</div>
+                                <div class="contact-detail">Aunt</div>
+                                <div class="contact-detail-label">Phone number</div>
+                                <div class="contact-detail">(555) 234-5678</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Family Members Tab -->
+        <div id="family" class="tab-content ">
+            <div class="family-details-wrapper">
+                <!-- LEFT SIDEBAR -->
+                <div class="left-sidebar">
+                    <div class="sidebar-title">📋 Actions</div>
+                    <button class="sidebar-button" onclick="alert('Data entry check opened')">📊 Data Entry
+                        Check</button>
+                    <button class="sidebar-button" onclick="alert('New data entry form opened')">➕ New Data
+                        Entry</button>
+                    <button class="sidebar-button" onclick="alert('Export started')">📥 Export Record</button>
+                    <button class="sidebar-button" onclick="alert('Employment referral opened')">💼 Employment
+                        Referral</button>
+                </div>
+
+                <!-- MAIN CONTENT AREA -->
+                <div class="main-content-area">
+                    <div class="section">
+                        <div class="section-title">👥 Family members</div>
+
+                        <div class="family-contacts-wrapper">
+                            <div>
+                                <div class="family-id-banner">
+                                    <strong>Family ID:</strong> FAM-2024-001
+                                </div>
+
+                                <table class="family-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Client ID</th>
+                                            <th>Name</th>
+                                            <th>Age</th>
+                                            <th>Gender</th>
+                                            <th>Address</th>
+                                            <th>Email</th>
+                                            <th>Relationship</th>
+                                            <th></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <!-- Maggie Silva - Parent/Guardian -->
+                                        <tr class="family-row" onclick="toggleFamilyDetails(this)">
+                                            <td><strong>CID-0001</strong></td>
+                                            <td>
+                                                <div class="family-member-inline">
+                                                    <div class="family-mini-avatar">MG</div>
+                                                    <span class="family-name">Maggie Silva</span>
+                                                </div>
+                                            </td>
+                                            <td>46</td>
+                                            <td>Female</td>
+                                            <td style="white-space: nowrap;">123 Maple St, Apt 4, Winnipeg R3B 2P5</td>
+                                            <td>maggie.silva@email.com</td>
+                                            <td><span class="family-relation">Mother</span></td>
+                                            <td><span class="expand-icon">▼</span></td>
+                                        </tr>
+                                        <tr class="family-details-expanded">
+                                            <td colspan="8">
+                                                <div class="family-details-content">
+                                                    <div class="family-detail-item">
+                                                        <div class="family-detail-label">Date of birth</div>
+                                                        <div class="family-detail-value">1977-06-10</div>
+                                                    </div>
+                                                    <div class="family-detail-item">
+                                                        <div class="family-detail-label">PR #/UCI</div>
+                                                        <div class="family-detail-value">12345678</div>
+                                                    </div>
+                                                    <div class="family-detail-item">
+                                                        <div class="family-detail-label">Entry date</div>
+                                                        <div class="family-detail-value">2016-05-20</div>
+                                                    </div>
+                                                    <div class="family-detail-item">
+                                                        <div class="family-detail-label">Country of origin</div>
+                                                        <div class="family-detail-value">India</div>
+                                                    </div>
+                                                    <div class="family-detail-item">
+                                                        <div class="family-detail-label">Immigration category</div>
+                                                        <div class="family-detail-value">Permanent Resident (IMM)</div>
+                                                    </div>
+                                                    <div class="family-detail-item">
+                                                        <div class="family-detail-label">First language</div>
+                                                        <div class="family-detail-value">Hindi</div>
+                                                    </div>
+                                                    <div class="family-detail-item">
+                                                        <div class="family-detail-label">Phone</div>
+                                                        <div class="family-detail-value">(555) 123-4567</div>
+                                                    </div>
+                                                    <div class="family-detail-item">
+                                                        <div class="family-detail-label">Health concerns</div>
+                                                        <div class="family-detail-value">None</div>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                        </tr>
+
+                                        <!-- Greg Silva - Sibling -->
+                                        <tr class="family-row" onclick="toggleFamilyDetails(this)">
+                                            <td><strong>CID-0002</strong></td>
+                                            <td>
+                                                <div class="family-member-inline">
+                                                    <div class="family-mini-avatar">GS</div>
+                                                    <span class="family-name">Greg Silva</span>
+                                                </div>
+                                            </td>
+                                            <td>45</td>
+                                            <td>Male</td>
+                                            <td style="white-space: nowrap;">123 Maple St, Apt 4, Winnipeg R3B 2P5</td>
+                                            <td>greg.silva@email.com</td>
+                                            <td><span class="family-relation">Father</span></td>
+                                            <td><span class="expand-icon">▼</span></td>
+                                        </tr>
+                                        <tr class="family-details-expanded">
+                                            <td colspan="8">
+                                                <div class="family-details-content">
+                                                    <div class="family-detail-item">
+                                                        <div class="family-detail-label">Date of birth</div>
+                                                        <div class="family-detail-value">1979-11-22</div>
+                                                    </div>
+                                                    <div class="family-detail-item">
+                                                        <div class="family-detail-label">PR #/UCI</div>
+                                                        <div class="family-detail-value">12345679</div>
+                                                    </div>
+                                                    <div class="family-detail-item">
+                                                        <div class="family-detail-label">Entry date</div>
+                                                        <div class="family-detail-value">2016-05-20</div>
+                                                    </div>
+                                                    <div class="family-detail-item">
+                                                        <div class="family-detail-label">Country of origin</div>
+                                                        <div class="family-detail-value">India</div>
+                                                    </div>
+                                                    <div class="family-detail-item">
+                                                        <div class="family-detail-label">Immigration category</div>
+                                                        <div class="family-detail-value">Permanent Resident (IMM)</div>
+                                                    </div>
+                                                    <div class="family-detail-item">
+                                                        <div class="family-detail-label">First language</div>
+                                                        <div class="family-detail-value">Hindi</div>
+                                                    </div>
+                                                    <div class="family-detail-item">
+                                                        <div class="family-detail-label">Phone</div>
+                                                        <div class="family-detail-value">(555) 234-5678</div>
+                                                    </div>
+                                                    <div class="family-detail-item">
+                                                        <div class="family-detail-label">Health concerns</div>
+                                                        <div class="family-detail-value">None</div>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                        </tr>
+
+                                        <!-- Cullen Silva - Self/Client -->
+                                        <tr class="family-row" onclick="toggleFamilyDetails(this)">
+                                            <td><strong>CID-0003</strong></td>
+                                            <td>
+                                                <div class="family-member-inline">
+                                                    <div class="family-mini-avatar">CS</div>
+                                                    <span class="family-name">Cullen Silva</span>
+                                                </div>
+                                            </td>
+                                            <td>19</td>
+                                            <td>Male</td>
+                                            <td style="white-space: nowrap;">123 Maple St, Apt 4, Winnipeg R3B 2P5</td>
+                                            <td>cullen.silva@email.com</td>
+                                            <td><span class="family-relation">Son</span></td>
+                                            <td><span class="expand-icon">▼</span></td>
+                                        </tr>
+                                        <tr class="family-details-expanded">
+                                            <td colspan="8">
+                                                <div class="family-details-content">
+                                                    <div class="family-detail-item">
+                                                        <div class="family-detail-label">Date of birth</div>
+                                                        <div class="family-detail-value">2006-09-04</div>
+                                                    </div>
+                                                    <div class="family-detail-item">
+                                                        <div class="family-detail-label">PR #/UCI</div>
+                                                        <div class="family-detail-value">12345676</div>
+                                                    </div>
+                                                    <div class="family-detail-item">
+                                                        <div class="family-detail-label">Entry date</div>
+                                                        <div class="family-detail-value">2019-01-01</div>
+                                                    </div>
+                                                    <div class="family-detail-item">
+                                                        <div class="family-detail-label">Country of origin</div>
+                                                        <div class="family-detail-value">India</div>
+                                                    </div>
+                                                    <div class="family-detail-item">
+                                                        <div class="family-detail-label">Immigration category</div>
+                                                        <div class="family-detail-value">BVOR</div>
+                                                    </div>
+                                                    <div class="family-detail-item">
+                                                        <div class="family-detail-label">First language</div>
+                                                        <div class="family-detail-value">Arabic</div>
+                                                    </div>
+                                                    <div class="family-detail-item">
+                                                        <div class="family-detail-label">Current school</div>
+                                                        <div class="family-detail-value">Churchill High School</div>
+                                                    </div>
+                                                    <div class="family-detail-item">
+                                                        <div class="family-detail-label">Health concerns</div>
+                                                        <div class="family-detail-value">None reported</div>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                        </tr>
+
+                                        <!-- Hank Silva - Sibling -->
+                                        <tr class="family-row" onclick="toggleFamilyDetails(this)">
+                                            <td><strong>CID-0004</strong></td>
+                                            <td>
+                                                <div class="family-member-inline">
+                                                    <div class="family-mini-avatar">HS</div>
+                                                    <span class="family-name">Hank Silva</span>
+                                                </div>
+                                            </td>
+                                            <td>16</td>
+                                            <td>Male</td>
+                                            <td style="white-space: nowrap;">123 Maple St, Apt 4, Winnipeg R3B 2P5</td>
+                                            <td>hank.silva@email.com</td>
+                                            <td><span class="family-relation">Son</span></td>
+                                            <td><span class="expand-icon">▼</span></td>
+                                        </tr>
+                                        <tr class="family-details-expanded">
+                                            <td colspan="8">
+                                                <div class="family-details-content">
+                                                    <div class="family-detail-item">
+                                                        <div class="family-detail-label">Date of birth</div>
+                                                        <div class="family-detail-value">2009-07-18</div>
+                                                    </div>
+                                                    <div class="family-detail-item">
+                                                        <div class="family-detail-label">PR #/UCI</div>
+                                                        <div class="family-detail-value">12345680</div>
+                                                    </div>
+                                                    <div class="family-detail-item">
+                                                        <div class="family-detail-label">Entry date</div>
+                                                        <div class="family-detail-value">2019-01-01</div>
+                                                    </div>
+                                                    <div class="family-detail-item">
+                                                        <div class="family-detail-label">Country of origin</div>
+                                                        <div class="family-detail-value">India</div>
+                                                    </div>
+                                                    <div class="family-detail-item">
+                                                        <div class="family-detail-label">Immigration category</div>
+                                                        <div class="family-detail-value">BVOR</div>
+                                                    </div>
+                                                    <div class="family-detail-item">
+                                                        <div class="family-detail-label">First language</div>
+                                                        <div class="family-detail-value">Hindi</div>
+                                                    </div>
+                                                    <div class="family-detail-item">
+                                                        <div class="family-detail-label">Current school</div>
+                                                        <div class="family-detail-value">Grant Park High School</div>
+                                                    </div>
+                                                    <div class="family-detail-item">
+                                                        <div class="family-detail-label">Health concerns</div>
+                                                        <div class="family-detail-value">Mild asthma (managed)</div>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                        </tr>
+
+                                        <!-- Priya Silva - Daughter -->
+                                        <tr class="family-row" onclick="toggleFamilyDetails(this)">
+                                            <td><strong>CID-0005</strong></td>
+                                            <td>
+                                                <div class="family-member-inline">
+                                                    <div class="family-mini-avatar">PS</div>
+                                                    <span class="family-name">Priya Silva</span>
+                                                </div>
+                                            </td>
+                                            <td>22</td>
+                                            <td>Female</td>
+                                            <td style="white-space: nowrap;">123 Maple St, Apt 4, Winnipeg R3B 2P5</td>
+                                            <td>priya.silva@email.com</td>
+                                            <td><span class="family-relation">Daughter</span></td>
+                                            <td><span class="expand-icon">▼</span></td>
+                                        </tr>
+                                        <tr class="family-details-expanded">
+                                            <td colspan="8">
+                                                <div class="family-details-content">
+                                                    <div class="family-detail-item">
+                                                        <div class="family-detail-label">Date of birth</div>
+                                                        <div class="family-detail-value">2004-03-15</div>
+                                                    </div>
+                                                    <div class="family-detail-item">
+                                                        <div class="family-detail-label">PR #/UCI</div>
+                                                        <div class="family-detail-value">12345681</div>
+                                                    </div>
+                                                    <div class="family-detail-item">
+                                                        <div class="family-detail-label">Entry date</div>
+                                                        <div class="family-detail-value">2019-01-01</div>
+                                                    </div>
+                                                    <div class="family-detail-item">
+                                                        <div class="family-detail-label">Country of origin</div>
+                                                        <div class="family-detail-value">India</div>
+                                                    </div>
+                                                    <div class="family-detail-item">
+                                                        <div class="family-detail-label">Immigration category</div>
+                                                        <div class="family-detail-value">BVOR</div>
+                                                    </div>
+                                                    <div class="family-detail-item">
+                                                        <div class="family-detail-label">First language</div>
+                                                        <div class="family-detail-value">Hindi</div>
+                                                    </div>
+                                                    <div class="family-detail-item">
+                                                        <div class="family-detail-label">Current school</div>
+                                                        <div class="family-detail-value">University of Manitoba</div>
+                                                    </div>
+                                                    <div class="family-detail-item">
+                                                        <div class="family-detail-label">Health concerns</div>
+                                                        <div class="family-detail-value">None</div>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                        </tr>
+
+                                        <!-- Sophia Silva - Daughter -->
+                                        <tr class="family-row" onclick="toggleFamilyDetails(this)">
+                                            <td><strong>CID-0006</strong></td>
+                                            <td>
+                                                <div class="family-member-inline">
+                                                    <div class="family-mini-avatar">SS</div>
+                                                    <span class="family-name">Sophia Silva</span>
+                                                </div>
+                                            </td>
+                                            <td>14</td>
+                                            <td>Female</td>
+                                            <td style="white-space: nowrap;">123 Maple St, Apt 4, Winnipeg R3B 2P5</td>
+                                            <td>sophia.silva@email.com</td>
+                                            <td><span class="family-relation">Daughter</span></td>
+                                            <td><span class="expand-icon">▼</span></td>
+                                        </tr>
+                                        <tr class="family-details-expanded">
+                                            <td colspan="8">
+                                                <div class="family-details-content">
+                                                    <div class="family-detail-item">
+                                                        <div class="family-detail-label">Date of birth</div>
+                                                        <div class="family-detail-value">2011-11-22</div>
+                                                    </div>
+                                                    <div class="family-detail-item">
+                                                        <div class="family-detail-label">PR #/UCI</div>
+                                                        <div class="family-detail-value">12345682</div>
+                                                    </div>
+                                                    <div class="family-detail-item">
+                                                        <div class="family-detail-label">Entry date</div>
+                                                        <div class="family-detail-value">2019-01-01</div>
+                                                    </div>
+                                                    <div class="family-detail-item">
+                                                        <div class="family-detail-label">Country of origin</div>
+                                                        <div class="family-detail-value">India</div>
+                                                    </div>
+                                                    <div class="family-detail-item">
+                                                        <div class="family-detail-label">Immigration category</div>
+                                                        <div class="family-detail-value">BVOR</div>
+                                                    </div>
+                                                    <div class="family-detail-item">
+                                                        <div class="family-detail-label">First language</div>
+                                                        <div class="family-detail-value">Arabic</div>
+                                                    </div>
+                                                    <div class="family-detail-item">
+                                                        <div class="family-detail-label">Current school</div>
+                                                        <div class="family-detail-value">Robert Browning School</div>
+                                                    </div>
+                                                    <div class="family-detail-item">
+                                                        <div class="family-detail-label">Health concerns</div>
+                                                        <div class="family-detail-value">None reported</div>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                        </tr>
+
+                                        <!-- Dev Silva - Son -->
+                                        <tr class="family-row" onclick="toggleFamilyDetails(this)">
+                                            <td><strong>CID-0007</strong></td>
+                                            <td>
+                                                <div class="family-member-inline">
+                                                    <div class="family-mini-avatar">DS</div>
+                                                    <span class="family-name">Dev Silva</span>
+                                                </div>
+                                            </td>
+                                            <td>12</td>
+                                            <td>Male</td>
+                                            <td style="white-space: nowrap;">123 Maple St, Apt 4, Winnipeg R3B 2P5</td>
+                                            <td>dev.silva@email.com</td>
+                                            <td><span class="family-relation">Son</span></td>
+                                            <td><span class="expand-icon">▼</span></td>
+                                        </tr>
+                                        <tr class="family-details-expanded">
+                                            <td colspan="8">
+                                                <div class="family-details-content">
+                                                    <div class="family-detail-item">
+                                                        <div class="family-detail-label">Date of birth</div>
+                                                        <div class="family-detail-value">2013-08-30</div>
+                                                    </div>
+                                                    <div class="family-detail-item">
+                                                        <div class="family-detail-label">PR #/UCI</div>
+                                                        <div class="family-detail-value">12345683</div>
+                                                    </div>
+                                                    <div class="family-detail-item">
+                                                        <div class="family-detail-label">Entry date</div>
+                                                        <div class="family-detail-value">2019-01-01</div>
+                                                    </div>
+                                                    <div class="family-detail-item">
+                                                        <div class="family-detail-label">Country of origin</div>
+                                                        <div class="family-detail-value">India</div>
+                                                    </div>
+                                                    <div class="family-detail-item">
+                                                        <div class="family-detail-label">Immigration category</div>
+                                                        <div class="family-detail-value">BVOR</div>
+                                                    </div>
+                                                    <div class="family-detail-item">
+                                                        <div class="family-detail-label">First language</div>
+                                                        <div class="family-detail-value">Hindi</div>
+                                                    </div>
+                                                    <div class="family-detail-item">
+                                                        <div class="family-detail-label">Current school</div>
+                                                        <div class="family-detail-value">John Gunn Middle School</div>
+                                                    </div>
+                                                    <div class="family-detail-item">
+                                                        <div class="family-detail-label">Health concerns</div>
+                                                        <div class="family-detail-value">None</div>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                                <!-- Note Card -->
+                                <div class="note-box">
+                                    <div class="card" style="margin-bottom: 2rem;">
+                                        <div class="card-title">Notes</div>
+                                        <div class="note-box">
+                                            <div class="note-label">⚠ FAKE INFORMATION (for demo purpose)</div>
+                                            <textarea class="note-textarea" placeholder="Add notes here..."></textarea>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label">Last Follow-up Date</label>
+                                            <input type="date" class="form-select">
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label">Comment</label>
+                                            <input type="text" class="form-select" placeholder="Add comment">
+                                        </div>
+                                        <div class="form-group">
+                                            <button class="save-note-btn" onclick="saveNote()">💾 Save Note</button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MAIN CONTACT CARD -->
+                <div class="right-sidebar">
+                    <div class="contact-card">
+                        <div class="contact-card-title">👥 Main Contact</div>
+                        <div class="contact-item">
+                            <div class="contact-role">Mother</div>
+                            <div class="contact-name">Maggie Silva</div>
+                            <div class="contact-detail-label">Phone</div>
+                            <div class="contact-detail">(555) 123-4567</div>
+                            <div class="contact-detail-label">Email</div>
+                            <div class="contact-detail">maggie.silva@email.com</div>
+                        </div>
+
+                        <div class="contact-item">
+                            <div class="contact-role">Father</div>
+                            <div class="contact-name">Greg Silva</div>
+                            <div class="contact-detail-label">Phone</div>
+                            <div class="contact-detail">(555) 234-5678</div>
+                            <div class="contact-detail-label">Email</div>
+                            <div class="contact-detail">greg.silva@email.com</div>
+                        </div>
+                    </div>
+                    <!-- EMERGENCY CONTACT CARD -->
+                    <div class="contact-card">
+                        <div class="contact-card-title">🚨 Emergency Contact</div>
+                        <div class="contact-item">
+                            <div class="contact-role">Contact name</div>
+                            <div class="contact-name">Rachel Silva</div>
+                            <div class="contact-detail-label">Relationship</div>
+                            <div class="contact-detail">Aunt</div>
+                            <div class="contact-detail-label">Phone number</div>
+                            <div class="contact-detail">(555) 234-5678</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- Health & Allergies Tab -->
+        <div id="health" class="tab-content">
+            <div class="section">
+                <div class="section-title">⚕️ Health profile</div>
+
+                <div
+                    style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 16px;">
+                    <div style="padding: 12px; background: #fafafa; border-radius: 8px; text-align: center;">
+                        <div style="font-size: 12px; color: #999; margin-bottom: 4px;">Allergies</div>
+                        <div style="font-size: 16px; font-weight: 600; color: #2e7d32;">No</div>
+                    </div>
+                    <div style="padding: 12px; background: #fafafa; border-radius: 8px; text-align: center;">
+                        <div style="font-size: 12px; color: #999; margin-bottom: 4px;">Dietary restrictions</div>
+                        <div style="font-size: 16px; font-weight: 600; color: #2e7d32;">No</div>
+                    </div>
+                    <div style="padding: 12px; background: #fafafa; border-radius: 8px; text-align: center;">
+                        <div style="font-size: 12px; color: #999; margin-bottom: 4px;">Medical concerns</div>
+                        <div style="font-size: 16px; font-weight: 600; color: #2e7d32;">No</div>
+                    </div>
+                </div>
+
+                <div style="font-size: 12px; color: #999; margin-bottom: 8px;">Additional health concerns</div>
+                <div style="font-size: 13px; color: #222; font-style: italic;">None reported</div>
+            </div>
+
+            <div class="section">
+                <div class="section-title">👥 Family health overview</div>
+
+                <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; font-size: 12px;">
+                    <div style="padding: 12px; background: #fafafa; border-radius: 8px;">
+                        <div style="color: #999; margin-bottom: 4px; font-weight: 600;">Maggie Silva</div>
+                        <div style="color: #2e7d32; font-weight: 600;">No concerns</div>
+                    </div>
+                    <div style="padding: 12px; background: #fafafa; border-radius: 8px;">
+                        <div style="color: #999; margin-bottom: 4px; font-weight: 600;">Greg Silva</div>
+                        <div style="color: #2e7d32; font-weight: 600;">No concerns</div>
+                    </div>
+                    <div style="padding: 12px; background: #fafafa; border-radius: 8px;">
+                        <div style="color: #999; margin-bottom: 4px; font-weight: 600;">Cullen Silva</div>
+                        <div style="color: #2e7d32; font-weight: 600;">No concerns</div>
+                    </div>
+                    <div style="padding: 12px; background: #fafafa; border-radius: 8px;">
+                        <div style="color: #999; margin-bottom: 4px; font-weight: 600;">Hank Silva</div>
+                        <div style="color: #e65100; font-weight: 600;">Mild asthma</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Consents Tab -->
+        <div id="consents" class="tab-content">
+            <div class="section">
+                <div class="section-title">✓ Program consents</div>
+
+                <div class="consent-grid">
+                    <div class="consent-item">
+                        <span class="consent-label">Exchange of information</span>
+                        <div class="consent-toggle">✓</div>
+                    </div>
+                    <div class="consent-item">
+                        <span class="consent-label">Media & publication</span>
+                        <div class="consent-toggle">✓</div>
+                    </div>
+                    <div class="consent-item">
+                        <span class="consent-label">Medical consent</span>
+                        <div class="consent-toggle">✓</div>
+                    </div>
+                    <div class="consent-item">
+                        <span class="consent-label">Media trip consents</span>
+                        <div class="consent-toggle">✓</div>
+                    </div>
+                    <div class="consent-item">
+                        <span class="consent-label">Field trip consent</span>
+                        <div class="consent-toggle">✓</div>
+                    </div>
+                    <div class="consent-item">
+                        <span class="consent-label">General consent</span>
+                        <div class="consent-toggle">✓</div>
+                    </div>
+                    <div class="consent-item">
+                        <span class="consent-label">Newsletter consent</span>
+                        <div class="consent-toggle">✓</div>
+                    </div>
+                    <div class="consent-item">
+                        <span class="consent-label">Medication administration</span>
+                        <div class="consent-toggle">✓</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-title">📋 Signature & consent status</div>
+
+                <div class="form-grid">
+                    <div class="form-field">
+                        <div class="form-label">Consent provided by</div>
+                        <div class="form-value">Maggie Silva (Parent/Guardian)</div>
+                    </div>
+                    <div class="form-field">
+                        <div class="form-label">Consent date</div>
+                        <div class="form-value">2024-05-15</div>
+                    </div>
+                    <div class="form-field">
+                        <div class="form-label">Consent method</div>
+                        <div class="form-value">In-person</div>
+                    </div>
+                </div>
+
+                <div class="form-grid">
+                    <div class="form-field">
+                        <div class="form-label">Form completed by (staff)</div>
+                        <div class="form-value">Jennifer Wong</div>
+                    </div>
+                    <div class="form-field">
+                        <div class="form-label">Staff signature date</div>
+                        <div class="form-value">2024-05-15</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <script>
+            // Family member data
+            const familyMembers = [
+                { clientId: 'CID-0001', name: 'Maggie Silva', age: 46, gender: 'Female', relationship: 'Mother', dob: '1977-06-10', phone: '(555) 123-4567', email: 'maggie.silva@email.com', school: 'N/A', uci: '12345678', entryDate: '2016-05-20', country: 'India', immigration: 'Permanent Resident (IMM)', firstLanguage: 'Hindi', healthConcerns: 'None' },
+                { clientId: 'CID-0002', name: 'Greg Silva', age: 45, gender: 'Male', relationship: 'Father', dob: '1979-11-22', phone: '(555) 234-5678', email: 'greg.silva@email.com', school: 'N/A', uci: '12345679', entryDate: '2016-05-20', country: 'India', immigration: 'Permanent Resident (IMM)', firstLanguage: 'Hindi', healthConcerns: 'None' },
+                { clientId: 'CID-0003', name: 'Cullen Silva', age: 19, gender: 'Male', relationship: 'Son', dob: '2006-09-04', phone: 'N/A', email: 'cullen.silva@email.com', school: 'Churchill High School', uci: '12345676', entryDate: '2019-01-01', country: 'India', immigration: 'BVOR', firstLanguage: 'Arabic', healthConcerns: 'None reported' },
+                { clientId: 'CID-0004', name: 'Hank Silva', age: 16, gender: 'Male', relationship: 'Son', dob: '2009-07-18', phone: 'N/A', email: 'hank.silva@email.com', school: 'Grant Park High School', uci: '12345680', entryDate: '2019-01-01', country: 'India', immigration: 'BVOR', firstLanguage: 'Hindi', healthConcerns: 'Mild asthma (managed)' },
+                { clientId: 'CID-0005', name: 'Priya Silva', age: 22, gender: 'Female', relationship: 'Daughter', dob: '2004-03-15', phone: 'N/A', email: 'priya.silva@email.com', school: 'University of Manitoba', uci: '12345681', entryDate: '2019-01-01', country: 'India', immigration: 'BVOR', firstLanguage: 'Hindi', healthConcerns: 'None' },
+                { clientId: 'CID-0006', name: 'Sophia Silva', age: 14, gender: 'Female', relationship: 'Daughter', dob: '2011-11-22', phone: 'N/A', email: 'sophia.silva@email.com', school: 'Robert Browning School', uci: '12345682', entryDate: '2019-01-01', country: 'India', immigration: 'BVOR', firstLanguage: 'Arabic', healthConcerns: 'None reported' },
+                { clientId: 'CID-0007', name: 'Dev Silva', age: 12, gender: 'Male', relationship: 'Son', dob: '2013-08-30', phone: 'N/A', email: 'dev.silva@email.com', school: 'John Gunn Middle School', uci: '12345683', entryDate: '2019-01-01', country: 'India', immigration: 'BVOR', firstLanguage: 'Hindi', healthConcerns: 'None' }
+            ];
+
+            // Store member notes
+            let memberNotes = {};
+
+            function switchTab(event, tabName) {
+                event.preventDefault();
+
+                document.querySelectorAll('.tab-content').forEach(tab => {
+                    tab.classList.remove('active');
+                });
+
+                document.querySelectorAll('.nav-tab').forEach(tab => {
+                    tab.classList.remove('active');
+                });
+
+                document.getElementById(tabName).classList.add('active');
+                event.target.classList.add('active');
+            }
+
+            function toggleFamilyDetails(row) {
+                row.classList.toggle('expanded');
+                const detailsRow = row.nextElementSibling;
+                if (detailsRow && detailsRow.classList.contains('family-details-expanded')) {
+                    detailsRow.classList.toggle('show');
+                }
+            }
+
+            function searchFamilyMember() {
+                const searchInput = document.getElementById('familySearchInput');
+                const searchTerm = searchInput.value.trim().toLowerCase();
+                const resultsContainer = document.getElementById('searchResults');
+
+                if (!searchTerm) {
+                    resultsContainer.classList.remove('show');
+                    resultsContainer.innerHTML = '';
+                    return;
+                }
+
+                // Search for matching family members
+                const matches = familyMembers.filter(member =>
+                    member.name.toLowerCase().includes(searchTerm) ||
+                    member.clientId.toLowerCase().includes(searchTerm)
+                );
+
+                if (matches.length === 0) {
+                    resultsContainer.innerHTML = '<div style="padding: 12px; color: #999; text-align: center;">No family members found</div>';
+                    resultsContainer.classList.add('show');
+                    return;
+                }
+
+                resultsContainer.innerHTML = matches.map(member => `
+                    <div class="search-result-item" onclick="selectFamilyMember('${member.clientId}', '${member.name}')">
+                        <div class="search-result-name">${member.name}</div>
+                        <div class="search-result-info">${member.clientId} • ${member.relationship} • Age ${member.age}</div>
+                    </div>
+                `).join('');
+
+                resultsContainer.classList.add('show');
+            }
+
+            function selectFamilyMember(clientId, name) {
+                document.getElementById('selectedMemberInfo').textContent = `Notes for ${name} (${clientId})`;
+                document.getElementById('memberNotes').value = memberNotes[clientId] || '';
+                window.currentSelectedMember = { clientId, name };
+                document.getElementById('searchResults').classList.remove('show');
+                document.getElementById('familySearchInput').value = '';
+
+                const member = familyMembers.find(m => m.clientId === clientId);
+                const profileDiv = document.getElementById('memberProfile');
+                if (!member) { profileDiv.innerHTML = ''; return; }
+
+                const initials = name.split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase();
+                const schoolRow = member.school !== 'N/A'
+                    ? `<div class="profile-field"><div class="profile-label">School</div><div class="profile-value">${member.school}</div></div>`
+                    : '';
+
+                profileDiv.innerHTML = `
+                    <div class="profile-card">
+                        <div class="profile-card-header">
+                            <div class="profile-card-avatar">${initials}</div>
+                            <div>
+                                <div class="profile-card-name">${member.name}</div>
+                                <div class="profile-card-meta">
+                                    <span class="profile-card-id">${member.clientId}</span>
+                                    <span class="profile-card-relation">${member.relationship}</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="profile-card-grid">
+                            <div class="profile-field"><div class="profile-label">Date of Birth</div><div class="profile-value">${member.dob}</div></div>
+                            <div class="profile-field"><div class="profile-label">Age</div><div class="profile-value">${member.age}</div></div>
+                            <div class="profile-field"><div class="profile-label">Gender</div><div class="profile-value">${member.gender}</div></div>
+                            <div class="profile-field"><div class="profile-label">UCI</div><div class="profile-value">${member.uci}</div></div>
+                            <div class="profile-field"><div class="profile-label">Entry Date</div><div class="profile-value">${member.entryDate}</div></div>
+                            <div class="profile-field"><div class="profile-label">Country of Origin</div><div class="profile-value">${member.country}</div></div>
+                            <div class="profile-field"><div class="profile-label">Immigration Category</div><div class="profile-value">${member.immigration}</div></div>
+                            <div class="profile-field"><div class="profile-label">First Language</div><div class="profile-value">${member.firstLanguage}</div></div>
+                            <div class="profile-field"><div class="profile-label">Phone</div><div class="profile-value">${member.phone}</div></div>
+                            <div class="profile-field"><div class="profile-label">Email</div><div class="profile-value">${member.email}</div></div>
+                            ${schoolRow}
+                            <div class="profile-field"><div class="profile-label">Health Concerns</div><div class="profile-value">${member.healthConcerns}</div></div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            function saveMemberNote() {
+                if (!window.currentSelectedMember) {
+                    alert('Please select a family member first');
+                    return;
+                }
+
+                const noteText = document.getElementById('memberNotes').value;
+                const { clientId, name } = window.currentSelectedMember;
+
+                // Save the note
+                memberNotes[clientId] = noteText;
+
+                // Show success message
+                alert(`Note saved for ${name}!`);
+            }
+
+            // Allow Enter key to search
+            document.addEventListener('DOMContentLoaded', function () {
+                const searchInput = document.getElementById('familySearchInput');
+                if (searchInput) {
+                    searchInput.addEventListener('keypress', function (e) {
+                        if (e.key === 'Enter') {
+                            searchFamilyMember();
+                        }
+                    });
+                }
+            });
+        </script>
+    </div>
+</body>
+
+</html>

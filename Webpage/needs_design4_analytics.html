@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>N.E.E.D.S. Inc. — Design 4: Analytics Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy-900: #0c1327;
+    --navy-800: #0b1731;
+    --navy-700: #1a2436;
+    --navy-600: #243044;
+    --navy-500: #2e3e58;
+    --border: rgba(255,255,255,0.07);
+    --text: #e8edf5;
+    --text-muted: #6b8099;
+    --accent-blue: #3b82f6;
+    --accent-cyan: #06b6d4;
+    --accent-green: #22c55e;
+    --accent-amber: #f59e0b;
+    --accent-red: #ef4444;
+    --accent-purple: #a855f7;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: 'IBM Plex Sans', sans-serif;
+    background: var(--navy-900);
+    color: var(--text);
+    min-height:100vh;
+  }
+
+  /* LAYOUT */
+  .app { display:flex; min-height:100vh; }
+
+  /* LEFT SIDEBAR */
+  .sidebar {
+    width:200px; background:var(--navy-800);
+    border-right:1px solid var(--border);
+    display:flex; flex-direction:column; flex-shrink:0;
+    position:fixed; top:0; bottom:0; left:0;
+  }
+  .sb-logo { padding:20px 16px; border-bottom:1px solid var(--border); }
+  .sb-logo-name { font-family:'IBM Plex Mono'; font-size:14px; color:var(--accent-cyan); letter-spacing:2px; }
+  .sb-logo-ver { font-size:10px; color:var(--text-muted); margin-top:2px; }
+  .sb-group-label { padding:16px 16px 6px; font-size:9px; color:var(--text-muted); letter-spacing:3px; text-transform:uppercase; }
+  .sb-item {
+    display:flex; align-items:center; gap:10px;
+    padding:9px 16px; font-size:13px; font-weight:400; color:var(--text-muted);
+    cursor:pointer; transition:all 0.2s; border-left:2px solid transparent;
+  }
+  .sb-item:hover { background:var(--navy-700); color:var(--text); }
+  .sb-item.active { border-left-color:var(--accent-cyan); background:rgba(6,182,212,0.08); color:var(--accent-cyan); }
+  .sb-item .sb-badge { margin-left:auto; background:var(--navy-600); color:var(--text); font-size:10px; padding:1px 6px; border-radius:3px; font-family:'IBM Plex Mono'; }
+  .sb-item .sb-badge.hot { background:rgba(239,68,68,0.2); color:var(--accent-red); }
+  .sb-spacer { flex:1; }
+  .sb-exit {
+    margin:12px; padding:10px; border-radius:6px;
+    background:rgba(239,68,68,0.12); border:1px solid rgba(239,68,68,0.25);
+    color:var(--accent-red); font-size:12px; font-weight:600;
+    text-align:center; cursor:pointer; transition:all 0.2s;
+    font-family:'IBM Plex Sans'; letter-spacing:1px;
+  }
+  .sb-exit:hover { background:rgba(239,68,68,0.2); }
+
+  /* MAIN */
+  .main { margin-left:200px; flex:1; display:flex; flex-direction:column; }
+
+  /* TOPBAR */
+  .topbar {
+    background:var(--navy-800); border-bottom:1px solid var(--border);
+    padding:14px 24px; display:flex; align-items:center; gap:16px;
+    position:sticky; top:0; z-index:5;
+  }
+  .topbar-title { font-size:15px; font-weight:600; color:var(--text); }
+  .topbar-sep { width:1px; height:16px; background:var(--border); }
+  .topbar-date { font-family:'IBM Plex Mono'; font-size:12px; color:var(--text-muted); }
+  .topbar-spacer { flex:1; }
+  .topbar-status { display:flex; align-items:center; gap:6px; font-size:12px; color:var(--accent-green); }
+  .topbar-dot { width:6px; height:6px; border-radius:50%; background:var(--accent-green); }
+  .topbar-user {
+    background:var(--navy-700); border:1px solid var(--border);
+    padding:6px 14px; border-radius:4px; font-size:12px; font-weight:600;
+    color:var(--text); font-family:'IBM Plex Mono';
+  }
+
+  /* CONTENT */
+  .content { padding:24px; flex:1; }
+
+  /* KPI STRIP */
+  .kpi-strip { display:grid; grid-template-columns:repeat(5,1fr); gap:12px; margin-bottom:20px; }
+  .kpi-card {
+    background:var(--navy-800); border:1px solid var(--border);
+    border-radius:6px; padding:16px; position:relative; overflow:hidden;
+  }
+  .kpi-card::before {
+    content:''; position:absolute; top:0; left:0; right:0; height:2px;
+    background: var(--accent);
+  }
+  .kpi-card[data-color="blue"]::before { background:var(--accent-blue); }
+  .kpi-card[data-color="cyan"]::before { background:var(--accent-cyan); }
+  .kpi-card[data-color="green"]::before { background:var(--accent-green); }
+  .kpi-card[data-color="amber"]::before { background:var(--accent-amber); }
+  .kpi-card[data-color="red"]::before { background:var(--accent-red); }
+  .kpi-label { font-size:10px; color:var(--text-muted); text-transform:uppercase; letter-spacing:2px; margin-bottom:8px; }
+  .kpi-val { font-family:'IBM Plex Mono'; font-size:28px; font-weight:600; line-height:1; }
+  .kpi-card[data-color="blue"] .kpi-val { color:var(--accent-blue); }
+  .kpi-card[data-color="cyan"] .kpi-val { color:var(--accent-cyan); }
+  .kpi-card[data-color="green"] .kpi-val { color:var(--accent-green); }
+  .kpi-card[data-color="amber"] .kpi-val { color:var(--accent-amber); }
+  .kpi-card[data-color="red"] .kpi-val { color:var(--accent-red); }
+  .kpi-sub { font-size:11px; color:var(--text-muted); margin-top:6px; }
+
+  /* ROW LAYOUT */
+  .row { display:grid; gap:16px; margin-bottom:20px; }
+  .row-3 { grid-template-columns:repeat(3,1fr); }
+  .row-2-1 { grid-template-columns:2fr 1fr; }
+  .row-2 { grid-template-columns:1fr 1fr; }
+
+  /* PANEL */
+  .panel {
+    background:var(--navy-800); border:1px solid var(--border); border-radius:6px; overflow:hidden;
+  }
+  .panel-header {
+    padding:14px 18px; border-bottom:1px solid var(--border);
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .panel-title { font-size:12px; font-weight:600; text-transform:uppercase; letter-spacing:2px; color:var(--text-muted); }
+  .panel-body { padding:16px; }
+
+  /* ACTION BUTTONS */
+  .action-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .act-btn-main {
+    background:var(--navy-700); border:1px solid var(--border);
+    border-radius:5px; padding:16px 14px;
+    cursor:pointer; transition:all 0.2s;
+    display:flex; flex-direction:column; gap:8px;
+  }
+  .act-btn-main:hover { border-color:var(--accent-cyan); background:rgba(6,182,212,0.06); }
+  .act-btn-main .abm-icon { font-size:20px; }
+  .act-btn-main .abm-label { font-size:13px; font-weight:500; color:var(--text); }
+  .act-btn-main.span-full { grid-column:1/-1; flex-direction:row; align-items:center; gap:12px; }
+
+  /* TOOL BUTTONS */
+  .tool-btn {
+    padding:18px; border-radius:5px; cursor:pointer;
+    transition:all 0.2s; border:1px solid transparent;
+    display:flex; flex-direction:column; gap:8px;
+  }
+  .tool-btn.blue { background:rgba(59,130,246,0.12); border-color:rgba(59,130,246,0.25); }
+  .tool-btn.blue:hover { background:rgba(59,130,246,0.2); }
+  .tool-btn.orange { background:rgba(245,158,11,0.12); border-color:rgba(245,158,11,0.25); }
+  .tool-btn.orange:hover { background:rgba(245,158,11,0.2); }
+  .tool-btn .tb-label { font-size:14px; font-weight:600; }
+  .tool-btn .tb-desc { font-size:11px; color:var(--text-muted); }
+  .tool-btn.blue .tb-label { color:var(--accent-blue); }
+  .tool-btn.orange .tb-label { color:var(--accent-amber); }
+
+  /* NOTE BTNS */
+  .note-row { display:flex; flex-direction:column; gap:8px; }
+  .note-btn {
+    background:var(--navy-700); border:1px solid var(--border);
+    border-radius:4px; padding:10px 14px;
+    font-family:'IBM Plex Sans'; font-size:12px; font-weight:500; color:var(--text);
+    cursor:pointer; transition:all 0.2s; text-align:left;
+    display:flex; align-items:center; gap:8px;
+  }
+  .note-btn:hover { border-color:var(--accent-cyan); color:var(--accent-cyan); }
+
+  /* PORTAL BTNS */
+  .portal-col { display:flex; flex-direction:column; gap:8px; }
+  .portal-btn {
+    padding:12px 16px; border-radius:4px; cursor:pointer;
+    font-size:12px; font-weight:600; text-align:center;
+    transition:all 0.2s; border:1px solid transparent;
+  }
+  .portal-btn.purple { background:rgba(168,85,247,0.12); border-color:rgba(168,85,247,0.25); color:var(--accent-purple); }
+  .portal-btn.purple:hover { background:rgba(168,85,247,0.2); }
+  .portal-btn.teal { background:rgba(6,182,212,0.12); border-color:rgba(6,182,212,0.25); color:var(--accent-cyan); }
+  .portal-btn.teal:hover { background:rgba(6,182,212,0.2); }
+
+  /* QUEUE TABLE */
+  .queue-table { width:100%; border-collapse:collapse; }
+  .queue-table th {
+    padding:10px 14px; text-align:left;
+    font-size:10px; font-weight:600; text-transform:uppercase; letter-spacing:2px;
+    color:var(--text-muted); border-bottom:1px solid var(--border);
+  }
+  .queue-table td {
+    padding:12px 14px; border-bottom:1px solid rgba(255,255,255,0.04);
+    font-size:13px; vertical-align:middle;
+  }
+  .queue-table tr:last-child td { border-bottom:none; }
+  .queue-table tr:hover td { background:rgba(255,255,255,0.02); }
+  .queue-count { font-family:'IBM Plex Mono'; font-weight:600; font-size:16px; }
+  .q-badge {
+    display:inline-flex; align-items:center;
+    padding:2px 8px; border-radius:3px;
+    font-size:10px; font-weight:600; font-family:'IBM Plex Mono';
+  }
+  .q-badge.clear { background:rgba(34,197,94,0.15); color:var(--accent-green); }
+  .q-badge.pending { background:rgba(245,158,11,0.15); color:var(--accent-amber); }
+  .q-badge.active { background:rgba(59,130,246,0.15); color:var(--accent-blue); }
+  .progress-bar { height:4px; background:var(--navy-600); border-radius:2px; overflow:hidden; width:80px; }
+  .progress-fill { height:100%; border-radius:2px; }
+
+  /* FOOTER */
+  .footer {
+    background:var(--navy-800); border-top:1px solid var(--border);
+    padding:14px 24px; display:flex; align-items:center; justify-content:space-between;
+  }
+  .footer-status { display:flex; align-items:center; gap:8px; font-size:12px; color:var(--text-muted); }
+  .footer-status strong { color:var(--accent-green); font-family:'IBM Plex Mono'; }
+
+  @keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
+  .content { animation: fadeIn 0.5s ease; }
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div class="sb-logo">
+      <div class="sb-logo-name">N.E.E.D.S.</div>
+      <div class="sb-logo-ver">Client Database v2.0</div>
+    </div>
+    <div class="sb-group-label">Navigation</div>
+    <div class="sb-item active">👥 View Clients</div>
+    <div class="sb-item">🔍 Search Clients</div>
+    <div class="sb-item">🚩 Flag</div>
+    <div class="sb-group-label">Tools</div>
+    <div class="sb-item">🔧 Admin Toolbox</div>
+    <div class="sb-item">📂 My Caseload</div>
+    <div class="sb-group-label">Queues</div>
+    <div class="sb-item">★ RAMP <span class="sb-badge hot">1</span></div>
+    <div class="sb-item">📈 EP Track <span class="sb-badge">46</span></div>
+    <div class="sb-item">↗ EP Referral <span class="sb-badge">28</span></div>
+    <div class="sb-item">🌉 Bridge <span class="sb-badge">6</span></div>
+    <div class="sb-group-label">Portals</div>
+    <div class="sb-item">🏠 Manager Portal</div>
+    <div class="sb-item">⚙️ Admin Portal</div>
+    <div class="sb-spacer"></div>
+    <button class="sb-exit">⏻ EXIT SYSTEM</button>
+  </div>
+
+  <!-- MAIN -->
+  <div class="main">
+    <div class="topbar">
+      <div class="topbar-title">Dashboard</div>
+      <div class="topbar-sep"></div>
+      <div class="topbar-date">THU 2026-05-07</div>
+      <div class="topbar-spacer"></div>
+      <div class="topbar-status"><div class="topbar-dot"></div>5 Staffs Online</div>
+      <div class="topbar-sep"></div>
+      <div class="topbar-user">ADMIN</div>
+    </div>
+
+    <div class="content">
+      <!-- KPI STRIP -->
+      <div class="kpi-strip">
+        <div class="kpi-card" data-color="purple">
+          <div class="kpi-label">SWIS DOC</div>
+          <div class="kpi-val" style="color:var(--accent-purple)">37</div>
+          <div class="kpi-sub">Pending review</div>
+        </div>
+        <div class="kpi-card" data-color="blue">
+          <div class="kpi-label">Follow-Up</div>
+          <div class="kpi-val">14</div>
+          <div class="kpi-sub">Due for review</div>
+        </div>
+        <div class="kpi-card" data-color="green">
+          <div class="kpi-label">EP Track</div>
+          <div class="kpi-val">46</div>
+          <div class="kpi-sub">Active cases</div>
+        </div>
+        <div class="kpi-card" data-color="cyan">
+          <div class="kpi-label">EP Referral</div>
+          <div class="kpi-val">28</div>
+          <div class="kpi-sub">In progress</div>
+        </div>
+        <div class="kpi-card" data-color="amber">
+          <div class="kpi-label">Bridge</div>
+          <div class="kpi-val">6</div>
+          <div class="kpi-sub">Active transitions</div>
+        </div>
+      </div>
+
+      <!-- ACTIONS ROW -->
+      <div class="row row-2-1">
+        <div class="panel">
+          <div class="panel-header"><div class="panel-title">Quick Actions</div></div>
+          <div class="panel-body">
+            <div class="action-grid">
+              <div class="act-btn-main"><div class="abm-icon">📄</div><div class="abm-label">View Clients</div></div>
+              <div class="act-btn-main"><div class="abm-icon">🔍</div><div class="abm-label">Search Clients</div></div>
+              <div class="act-btn-main"><div class="abm-icon">🚩</div><div class="abm-label">Flag</div></div>
+              <div class="act-btn-main"><div class="abm-icon">📝</div><div class="abm-label">Add Note</div></div>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:16px;">
+          <div class="panel" style="flex:1">
+            <div class="panel-header"><div class="panel-title">Notes</div></div>
+            <div class="panel-body">
+              <div class="note-row">
+                <button class="note-btn">➕ Add EP Note</button>
+                <button class="note-btn">➕ Add SWIS Note</button>
+              </div>
+            </div>
+          </div>
+          <div class="panel" style="flex:1">
+            <div class="panel-header"><div class="panel-title">Portals</div></div>
+            <div class="panel-body">
+              <div class="portal-col">
+                <div class="portal-btn purple">🏠 Manage r Portal</div>
+                <div class="portal-btn teal">⚙️ Admin Portal</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TOOLS ROW -->
+      <div class="row row-2" style="margin-bottom:20px;">
+        <div class="tool-btn blue">
+          <div class="abm-icon">🔧</div>
+          <div class="tb-label">Administrator Toolbox</div>
+          <div class="tb-desc">System configuration and management</div>
+        </div>
+        <div class="tool-btn orange">
+          <div class="abm-icon">📂</div>
+          <div class="tb-label">My Caseload</div>
+          <div class="tb-desc">View and manage your assigned clients</div>
+        </div>
+      </div>
+
+      <!-- QUEUE TABLE -->
+      <div class="panel" style="margin-bottom:20px;">
+        <div class="panel-header">
+          <div class="panel-title">Activity Queue</div>
+          <span style="font-size:11px; color:var(--text-muted); font-family:'IBM Plex Mono'">Live</span>
+        </div>
+        <table class="queue-table">
+          <thead>
+            <tr>
+              <th>Queue</th>
+              <th>Count</th>
+              <th>Status</th>
+              <th>Load</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>DOC Check</td><td><span class="queue-count" style="color:var(--accent-green)">0</span></td><td><span class="q-badge clear">Clear</span></td><td><div class="progress-bar"><div class="progress-fill" style="width:0%;background:var(--accent-green)"></div></div></td></tr>
+            <tr><td>SWIS DOC Check</td><td><span class="queue-count" style="color:var(--accent-purple)">37</span></td><td><span class="q-badge pending">Pending</span></td><td><div class="progress-bar"><div class="progress-fill" style="width:74%;background:var(--accent-purple)"></div></div></td></tr>
+            <tr><td>Follow-up Review</td><td><span class="queue-count" style="color:var(--accent-blue)">14</span></td><td><span class="q-badge active">Active</span></td><td><div class="progress-bar"><div class="progress-fill" style="width:28%;background:var(--accent-blue)"></div></div></td></tr>
+            <tr><td>ESWIS DOC</td><td><span class="queue-count" style="color:var(--accent-green)">0</span></td><td><span class="q-badge clear">Clear</span></td><td><div class="progress-bar"><div class="progress-fill" style="width:0%;background:var(--accent-green)"></div></div></td></tr>
+            <tr><td>RAMP</td><td><span class="queue-count" style="color:var(--accent-amber)">1</span></td><td><span class="q-badge pending">Attention</span></td><td><div class="progress-bar"><div class="progress-fill" style="width:2%;background:var(--accent-amber)"></div></div></td></tr>
+            <tr><td>EP Track</td><td><span class="queue-count" style="color:var(--accent-green)">46</span></td><td><span class="q-badge active">Active</span></td><td><div class="progress-bar"><div class="progress-fill" style="width:92%;background:var(--accent-green)"></div></div></td></tr>
+            <tr><td>EP Referral</td><td><span class="queue-count" style="color:var(--accent-cyan)">28</span></td><td><span class="q-badge active">In Progress</span></td><td><div class="progress-bar"><div class="progress-fill" style="width:56%;background:var(--accent-cyan)"></div></div></td></tr>
+            <tr><td>Bridge</td><td><span class="queue-count" style="color:var(--accent-blue)">6</span></td><td><span class="q-badge active">Active</span></td><td><div class="progress-bar"><div class="progress-fill" style="width:12%;background:var(--accent-blue)"></div></div></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="footer">
+      <div class="footer-status">
+        <div style="width:6px;height:6px;border-radius:50%;background:var(--accent-green)"></div>
+        Currently <strong>5</strong>&nbsp;Staffs Are In Database
+      </div>
+      <span style="font-size:11px; color:var(--text-muted); font-family:'IBM Plex Mono'">N.E.E.D.S. Client Database — Admin Session</span>
+    </div>
+  </div>
+</div>
+</body>
+</html>

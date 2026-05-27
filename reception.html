@@ -1,0 +1,465 @@
+<{include file="menu.html"}>
+
+<style>
+.department-card {
+  border: 1px solid #ddd;
+  transition: all 0.2s ease;
+  text-decoration: none !important;
+}
+
+.department-card:hover {
+  background-color: #f8f9fa;
+  border-color: #007bff;
+  box-shadow: 0 0 8px rgba(0, 123, 255, 0.6); 
+}
+
+.department-card.active {
+  background-color: #007bff;
+  color: white;
+  border-color: #007bff;
+}
+
+table.dataTable tbody tr:hover {
+  background-color: #f2f2f2; 
+}
+
+/* Legend */
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 14px;
+  color: #444;
+}
+.legend-color-box {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+/* Table */
+#dataTable thead th {
+  background-color: #f0f4ff;
+  color: #2c3e50;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  border-bottom: 2px solid #d0d9f0;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+#dataTable tfoot th {
+  background-color: #f8f9fa;
+  font-size: 13px;
+  color: #555;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+#dataTable tbody td {
+  font-size: 13px;
+  vertical-align: middle;
+  padding: 9px 10px;
+  color: #333;
+}
+
+/* Schedule pill */
+.schedule-pill {
+  display: inline-block;
+  background-color: none;
+  color: #171718;
+  border: none;
+  border-radius: 2px;
+  padding: 2px 9px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.schedule-pill.off {
+  background-color: none;
+  color: #0f0f0e;
+  border-color: none;
+}
+
+/* Sign time badge */
+.time-badge {
+  display: inline-block;
+  background-color: none;
+  color: #1a7a4a;
+  border: none;
+  border-radius: none;
+  padding: 2px 8px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* Remark cell */
+.remark-cell {
+  font-size: 12px;
+  color: #555;
+  line-height: 1.6;
+}
+
+/* Action buttons spacing */
+#dataTable tbody td .btn {
+  margin-bottom: 3px;
+}
+</style>
+
+                <!-- Begin Page Content -->
+                <div class="container-fluid">
+
+                    <!-- Page Heading -->
+                    <h1 class="h3 mb-2 text-gray-800">Reception <{$date_title}></h1>
+                    <p class="mb-4">&nbsp;</p>
+
+                    <!-- DataTales Example -->
+                    <div class="card shadow mb-4">
+                        <div class="card-header py-3">
+                            <!-- Topbar Search -->
+							<form action="reception.php" method="get"
+								class="d-none d-sm-inline-block form-inline mr-auto ml-md-3 my-2 my-md-0 mw-100 navbar-search">
+								<div class="input-group">
+									<input type="text" class="form-control bg-light small" placeholder="Search for..."
+										aria-label="Search" aria-describedby="basic-addon2" name="searchKey" value="<{$smarty.get.searchKey}>">
+									<div class="input-group-append">
+										<button class="btn btn-primary" type="submit">
+											<i class="fas fa-search fa-sm"></i>                                </button>
+									</div>
+								</div>
+							</form>
+                        </div>
+							  	 <div class="card-body">
+							<!--legend--->
+                          <div class="legend">
+                            <div class="legend-item"><div class="legend-color-box" style="background:<{$leave_color[1]}>"></div>Vacation</div>
+                            <div class="legend-item"><div class="legend-color-box" style="background:<{$leave_color[2]}>"></div>Sick</div>
+                            <div class="legend-item"><div class="legend-color-box" style="background:<{$leave_color[3]}>"></div>Family Day</div>
+                            <div class="legend-item"><div class="legend-color-box" style="background:<{$leave_color[0]}>;"></div>Off</div>
+                          </div>
+						<div class="card-header d-flex gap-2 py-3">
+							<div onclick="location.href='reception_simple.php'" class="card text-center department-card" style="width: 150px; cursor: pointer; border: 1px solid #ddd;">
+								  <div class="card-body p-2">
+									<small class="card-title d-block">Upcoming Attendance</small>
+								  </div>
+							
+								</div>
+							  <{foreach from=$department_array item=department}>
+								<div onclick="location.href='reception.php?department_id=<{$department.dp_id}>&date=<{$datestring}>'" class="card text-center department-card <{if $department_id eq $department.dp_id}>active<{/if}>"
+									 data-department-id="<{$department.id}>"
+									 style="width: 150px; cursor: pointer; border: 1px solid #ddd;">
+								  <div class="card-body p-2">
+									<small class="card-title d-block"><{$department.department_name}></small>
+								  </div>
+								  
+								</div>
+							  <{/foreach}>
+                        </div>
+                       
+						
+                            <div class="table-responsive">
+                                <table class=" display hover table table-bordered" id="dataTable" width="100%" cellspacing="0">
+                                    <thead>
+                                        <tr>
+                                            <th width="5%"><i class="fas fa-calendar-alt"></i> Scheduled </th>
+											<th width="5%"><i class="fas fa-user"></i> Employees  </th>
+                                            <th width="5%"><i class="fas fa-sign-in-alt"></i> Sign In</th>
+                                            <th width="10%"><i class="fas fa-comment"></i> Remark</th>
+											<th width="5%"><i class="fas fa-coffee"></i> Break</th>
+                                            <th width="5%"><i class="fas fa-plane-departure"></i> Depart NEEDS Time</th>
+                                            <th width="5%"><i class="fas fa-plane-arrival"></i> Arrive Back at NEEDS Time</th>
+                                            <th width="5%"><i class="fas fa-sign-out-alt"></i> Sign Out </th>
+                                    </thead>
+                                    <tfoot>
+                                        <tr>
+                                          <th><i class="fas fa-calendar-alt"></i> Scheduled </th>
+											<th><i class="fas fa-user"></i> Employees  </th>
+                                            <th><i class="fas fa-sign-in-alt"></i> Sign In</th>
+                                            <th><i class="fas fa-comment"></i> Remark</th>
+											<th><i class="fas fa-coffee"></i> Break</th>
+                                            <th><i class="fas fa-plane-departure"></i> Depart NEEDS Time</th>
+                                            <th><i class="fas fa-plane-arrival"></i> Arrive Back at NEEDS Time</th>
+                                            <th><i class="fas fa-sign-out-alt"></i> Sign Out </th>
+										</tr>
+                                    </tfoot>
+                                    <tbody>
+									<{section name=list loop=$attendance_array}>
+                                        <tr <{if $attendance_array[list].leave_id > 0 || $attendance_array[list].isoff eq 1}>style="background-color:<{$attendance_array[list].Hbgcolor}>"<{/if}>>
+                                            
+                                            <td>
+											<{if $attendance_array[list].isoff eq 1}>
+												<span class="schedule-pill off">OFF</span>
+											<{else}>
+												<span class="schedule-pill"><{$attendance_array[list].start_time}> - <{$attendance_array[list].end_time}></span>
+											<{/if}>
+											<{if $attendance_array[list].leave_id eq 0 && $attendance_array[list].signout_time eq '' && $attendance_array[list].merge_second eq 0 && $attendance_array[list].isoff eq 0}>
+											<br />
+											<a href="leave_sick_reception.php?id=<{$attendance_array[list].sch_id}>" class="btn btn-warning btn-icon-split btn-sm btnModal"  data-bs-toggle="modal" data-bs-target="#ajaxModal">
+                                        <span class="icon text-white-50">
+                                            <i class="fas fa-procedures"></i>                                        </span>
+                                        <span class="text">Sick Leave</span></a>
+											<{/if}>
+										
+											</td>
+											
+											<td class="font-weight-bold name-cell"><i class="fas fa-user" style="color:#6c757d;margin-right:5px;"></i><{$attendance_array[list].firstname}> <{$attendance_array[list].lastname}></td>
+											
+                                            <td>
+											<{if $attendance_array[list].signin_time neq ''}><span class="time-badge"><{$attendance_array[list].signin_time}></span><{/if}>
+											<{if ($attendance_array[list].leave_id eq 0 || $attendance_array[list].leave_hours > 0) && $attendance_array[list].isoff eq 0 && $attendance_array[list].signin_time eq ''}>
+											<a href="#" class="btn btn-info btn-icon-split btn-sm btn-signin" data-id="<{$attendance_array[list].sch_id}>">
+                                        <span class="icon text-white-50">
+                                            <i class="fas fa-sign-in-alt"></i>                                        </span>
+                                        <span class="text">Sign In</span></a>
+											<{/if}>
+										
+											
+											</td>
+                                            <td class="remark-cell"><{$attendance_array[list].remark}>
+												<{if $attendance_array[list].attendance_remark neq ''}>
+													<br /><{$attendance_array[list].attendance_remark}>
+												<{/if}>
+												<{if $attendance_array[list].leave_id > 0}>
+													<br /><{$attendance_array[list].leave_name}>
+													<{if $attendance_array[list].leave_hours> 0}><{$attendance_array[list].leave_hours}> hours<{/if}>
+												<{/if}>
+												<{if $attendance_array[list].isremote eq 1}>	
+													<br /><{$attendance_array[list].remote}>			
+												<{/if}>												
+											</td>
+											<td>
+											<!------------break list-------------->
+											<{section name=dlist loop=$attendance_array[list].breaklist}>
+											<{$attendance_array[list].breaklist[dlist].break_time}>
+											<{if $attendance_array[list].breaklist[dlist].back_time neq ''}>
+											 - <{$attendance_array[list].breaklist[dlist].back_time}> <br />
+											<{else}>
+												<{if ($attendance_array[list].leave_id eq 0 || $attendance_array[list].leave_hours > 0) && $attendance_array[list].isoff eq 0 && $attendance_array[list].signout_time eq ''}>
+												<a href="#" class="btn btn-secondary btn-icon-split btn-sm btn-breakin" data-id="<{$attendance_array[list].breaklist[dlist].break_id}>" data-scheduleid="<{$attendance_array[list].sch_id}>">
+												<span class="icon text-white-50">
+												<i class="fas fa-sign-in-alt"></i>                                        </span>
+												<span class="text">Break In</span></a>
+												<{/if}>
+											<{/if}>
+											<br />
+											<{/section}>
+											<{if ($attendance_array[list].leave_id eq 0 || $attendance_array[list].leave_hours > 0) && $attendance_array[list].isoff eq 0 && $attendance_array[list].signout_time eq '' && $attendance_array[list].ifshowBreakout eq 1}>
+											<a href="#" class="btn btn-light btn-icon-split btn-sm btn-breakout" data-scheduleid="<{$attendance_array[list].sch_id}>">
+											<span class="icon text-white-50">
+												<i class="fas fa-mug-hot"></i>                                        </span>
+											<span class="text">Break Out</span></a>
+											
+											
+											<{/if}>
+											</td>
+                                            <td>
+											<!--break list-->
+											<{section name=dlist loop=$attendance_array[list].depart}>
+											<{$attendance_array[list].depart[dlist].break_time}>
+											<small>
+											<{if $attendance_array[list].depart[dlist].reason >0}>
+											<br /><{$attendance_array[list].depart[dlist].reasonT}>
+											<{/if}>
+											<{if $attendance_array[list].depart[dlist].remark neq ''}>
+											<br /><{$attendance_array[list].depart[dlist].remark}>
+											<{/if}>
+											</small>
+											<br />
+											<{/section}>
+											<!----end----->
+											<{if ($attendance_array[list].leave_id eq 0 || $attendance_array[list].leave_hours > 0) && $attendance_array[list].isoff eq 0 && $attendance_array[list].signout_time eq ''}>
+											<a href="break_info.php?type=0&id=<{$attendance_array[list].sch_id}>" class="btn btn-success btn-icon-split btn-sm btnModal" data-bs-toggle="modal" data-bs-target="#ajaxModal">
+                                        	<span class="icon text-white-50">
+                                            <i class="fas fa-door-open"></i></span><span class="text">Depart</span></a>
+											<{/if}>											
+											</td>
+                                            <td>
+											
+											<!--break list-->
+											<{section name=dlist loop=$attendance_array[list].arrive}>
+											<{$attendance_array[list].arrive[dlist].break_time}>
+											<small>
+											<{if $attendance_array[list].arrive[dlist].reason >0}>
+											<br /><{$attendance_array[list].arrive[dlist].reasonT}>
+											<{/if}>
+											<{if $attendance_array[list].arrive[dlist].remark neq ''}>
+											<br /><{$attendance_array[list].arrive[dlist].remark}>
+											<{/if}>
+											
+											</small>
+											<br />
+											<{/section}>
+											<!----end----->
+											<{if ($attendance_array[list].leave_id eq 0 || $attendance_array[list].leave_hours > 0) && $attendance_array[list].isoff eq 0 && $attendance_array[list].signout_time eq ''}>
+											<a href="break_info.php?type=1&id=<{$attendance_array[list].sch_id}>" class="btn btn-primary btn-icon-split btn-sm btnModal" data-id="<{$attendance_array[list].sch_id}>" data-bs-toggle="modal" data-bs-target="#ajaxModal">
+                                        <span class="icon text-white-50">
+                                            <i class="fas fa-door-closed"></i>                                        </span>
+                                        <span class="text">Arrive</span></a>
+											<{/if}>
+											</td>
+                                            
+                                            <td>
+											<{if $attendance_array[list].signout_time neq ''}><span class="time-badge"><{$attendance_array[list].signout_time}></span><{/if}>
+											<{if ($attendance_array[list].leave_id eq 0 || $attendance_array[list].leave_hours > 0) && $attendance_array[list].isoff eq 0 && $attendance_array[list].signout_time eq ''}>
+											<a href="#" class="btn btn-danger btn-icon-split btn-sm btn-signout" data-id="<{$attendance_array[list].sch_id}>">
+                                        <span class="icon text-white-50">
+                                            <i class="fas fa-sign-out-alt"></i>                                        </span>
+                                        <span class="text">Sign Out</span></a>	
+											<{/if}>																					</td>
+											                                       </tr>
+									<{/section}>
+                                        
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                <!-- /.container-fluid -->
+<script>
+$('#dataTable').DataTable({
+	  paging: false,
+	  order:[]
+});
+//$('#dataTable').DataTable().order([1, 'asc']).draw();
+jQuery(function($) {
+	var lastText = "";
+  $(".name-cell").each(function () {
+    var currentText = $(this).text().trim();
+    if (currentText === lastText) {
+      // Hide text and remove top border
+      $(this).html("&nbsp;").css({
+        "border-top": "none",         // remove top border
+        "color": "transparent",       // hide text
+        "background-color": "transparent" // optional
+      });
+    } else {
+      lastText = currentText;
+    }
+  });
+	//for Sign In
+	$('#dataTable').on('click', '.btn-signin',
+	function() {
+		const requestId = $(this).data('id');
+		//alert(requestId);
+		if (!requestId) return;
+		$.ajax({
+			url: 'sign_action.php',
+			method: 'POST',
+			data: {
+				act: 'signin_reception',
+				id: requestId,
+			},
+			success: function(response) {
+				
+//alert(response);
+				if (response == 1) alert('Sign in successfully.');
+				else if (response == -1) alert("You don't have permit to sign in.");
+				else if (response == -2) alert("Something wrong, please try again or contact HR team.");
+
+				location.reload();
+			},
+			error: function() {
+				alert('Failed to sign in. Please try again.');
+			}
+		});
+	});
+	//for Sign Out
+	$('#dataTable').on('click', '.btn-signout',
+	function() {
+		const requestId = $(this).data('id');
+		//alert(requestId);
+		if (!requestId) return;
+		$.ajax({
+			url: 'sign_action.php',
+			method: 'POST',
+			data: {
+				act: 'signout_reception',
+				id: requestId,
+			},
+			success: function(response) {
+				//console.log(response);
+				//alert(response);
+
+				if (response == 1) alert('Sign out successfully.');
+				else if (response == -1) alert("You don't have permit to sign out.");
+				else if (response == -2) alert("Something wrong, please try again or contact HR team.");
+
+				location.reload();
+			},
+			error: function() {
+				alert('Failed to sign out. Please try again.');
+			}
+		});
+	});
+	
+	//for Break
+	$('#dataTable').off('click', '.btn-breakout').on('click', '.btn-breakout',
+	function() {
+		const requestId = $(this).data('scheduleid');
+		const $button = $(this); 
+		//alert(requestId);
+		if (!requestId) return;
+		$button.prop('disabled', true);
+		$.ajax({
+			url: 'sign_action.php',
+			method: 'POST',
+			data: {
+				act: 'breakout',
+				scheduleId: requestId,
+			},
+			success: function(response) {
+				//alert(response);
+
+				if (response == 1) alert('Break out successfully.');
+				else if (response == -1) alert("You don't have permit to break out.");
+				else if (response == -2) alert("Something wrong, please try again or contact HR team.");
+
+				location.reload();
+			},
+			error: function() {
+				alert('Failed to break out. Please try again.');
+			}
+		});
+	});
+	//for Break
+	$('#dataTable').off('click', '.btn-breakin').on('click', '.btn-breakin',
+	function() {
+		const requestId = $(this).data('scheduleid');
+		const id = $(this).data('id');
+		const $button = $(this); 
+		//alert(requestId);
+		if (!requestId) return;
+		$button.prop('disabled', true);
+		$.ajax({
+			url: 'sign_action.php',
+			method: 'POST',
+			data: {
+				act: 'breakin',
+				scheduleId: requestId,
+				id: id,
+			},
+			success: function(response) {
+				//alert(response);
+
+				if (response == 1) alert('Break in successfully.');
+				else if (response == -1) alert("You don't have permit to break in.");
+				else if (response == -2) alert("Something wrong, please try again or contact HR team.");
+
+				location.reload();
+			},
+			error: function() {
+				alert('Failed to break in. Please try again.');
+			}
+		});
+	});
+});
+</script>
+ <{include file="footer.html"}>

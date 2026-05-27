@@ -1,0 +1,1171 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Sign in / Sign out</title>
+<link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="PIN Terminal">
+<link rel="apple-touch-icon" sizes="180x180" href="img/needs_icon.png">
+<link rel="apple-touch-icon" sizes="152x152" href="img/needs_icon.png">
+<link rel="apple-touch-icon" sizes="167x167" href="img/needs_icon.png">
+<style>
+    html, body {
+        margin: 0;
+        padding: 0;
+        min-height: 100%;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background-color: #f5f5f5;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .container {
+        width: 90vw;
+        max-width: 600px;
+        text-align: center;
+    }
+
+    .display {
+        width: 100%;
+        height: clamp(50px, 12vw, 70px);
+        margin-bottom: clamp(12px, 3vw, 20px);
+        font-size: clamp(1.5rem, 4vw, 2.2rem);
+        padding: 0 clamp(8px, 2vw, 12px);
+        border-radius: clamp(10px, 2vw, 12px);
+        border: 2px solid #ccc;
+        background-color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-sizing: border-box;
+        letter-spacing: clamp(5px, 1.5vw, 10px);
+        overflow-x: auto;
+        word-break: break-all;
+    }
+
+    #clock {
+        font-size: 1.2rem;
+        font-weight: 600;
+        color: #f44336;
+        margin-bottom: 5px;
+    }
+
+    .keypad {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        justify-items: center;
+        margin-bottom: 8px;
+    }
+
+    .key {
+        aspect-ratio: 1 / 1;
+        font-size: clamp(1.5rem, 4vw, 2.5rem);
+        border: none;
+        border-radius: clamp(18px, 5vw, 24px);
+        background-color: #ffffff;
+        box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+        cursor: pointer;
+        touch-action: manipulation;
+        transition: 0.1s;
+        width: clamp(110px, 25vw, 180px);
+    }
+
+    .key:active {
+        background-color: #e0e0e0;
+        transform: scale(0.97);
+    }
+
+    .zero { grid-column: 2 / 3; }
+
+    .actions {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+        margin-top: 10px;
+        /* margin-bottom: 10px; */
+    }
+
+    .action-btn {
+        font-size: clamp(1rem, 2.5vw, 1.5rem);
+        padding: clamp(20px, 2vw, 15px) 0;
+        border: none;
+        border-radius: 11px;
+        background-color: #4CAF50;
+        color: white;
+        cursor: pointer;
+        transition: 0.1s;
+    }
+
+    .action-btn:active { transform: scale(0.97); }
+
+    .actions-two { grid-template-columns:3cm 1fr 4cm; }
+
+    .signin-btn  { background-color: #4CAF50; }
+    .signin-btn:active  { background-color: #45a049; }
+    .signout-btn { background-color: #2196F3; }
+    .signout-btn:active { background-color: #1976D2; }
+
+    .clear-key { background-color: #ff9800; color: white; }
+    .clear-key:active { background-color: #e68a00; }
+    .delete-key { background-color: #f44336; color: white; }
+    .delete-key:active { background-color: #da190b; }
+
+    button:disabled {
+        background-color: #cfcfcf !important;
+        color: #888;
+        box-shadow: none;
+        cursor: not-allowed;
+        opacity: 0.75;
+    }
+    button:disabled:active { transform: none; }
+
+    .signin-container {
+        text-align: center;
+        margin-top: 10px;
+    }
+
+    .app-icon {
+        width: clamp(60px, 15vw, 100px);
+        height: auto;
+        max-width: 40vw;
+        border-radius: clamp(12px, 2vw, 20px);
+        margin-bottom: clamp(2px, 1vw, 5px);
+    }
+
+    .signin-text {
+        font-size: clamp(0.95rem, 2.5vw, 1.2rem);
+        font-weight: 500;
+        color: #333;
+        margin-bottom: 5px;
+    }
+
+    /* ── Modal Base ── */
+    .modal-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,0.5);
+        display: none;
+        justify-content: center;
+        align-items: center;
+        z-index: 9999;
+    }
+
+    .modal {
+        background: #fff;
+        padding: clamp(20px, 5vw, 28px) clamp(16px, 4vw, 24px) clamp(16px, 4vw, 24px);
+        border-radius: clamp(14px, 3vw, 18px);
+        width: clamp(85vw, 90vw, 420px);
+        max-width: 420px;
+        text-align: center;
+        box-shadow: 0 12px 40px rgba(0,0,0,0.25);
+    }
+
+    .modal-icon {
+        font-size: 2.5rem;
+        margin-bottom: 8px;
+    }
+
+    .modal-title {
+        font-size: clamp(0.9rem, 2vw, 1.1rem);
+        font-weight: 700;
+        color: #555;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 10px;
+    }
+
+    .modal-message {
+        font-size: clamp(1rem, 2.5vw, 1.25rem);
+        margin-bottom: 8px;
+        color: #222;
+        line-height: 1.5;
+    }
+
+    /* Staff info block inside confirm modal */
+    .staff-info {
+        background: #f0f4ff;
+        border-radius: 10px;
+        padding: 12px 16px;
+        margin: 12px 0 16px;
+        text-align: left;
+    }
+
+    .staff-name {
+        font-size: 1.3rem;
+        font-weight: 700;
+        color: #1a237e;
+        margin-bottom: 6px;
+    }
+
+    .staff-shifts {
+        font-size: 0.95rem;
+        color: #444;
+        line-height: 1.6;
+    }
+
+    .shift-row {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin-bottom: 2px;
+    }
+
+    .shift-dot {
+        width: 8px; height: 8px;
+        border-radius: 50%;
+        background: #3f51b5;
+        flex-shrink: 0;
+    }
+
+    .action-label {
+        display: inline-block;
+        padding: 3px 10px;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: #fff;
+        margin-bottom: 10px;
+    }
+
+    /* Countdown ring */
+    .countdown-wrap {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        margin-bottom: 16px;
+        color: #888;
+        font-size: 0.9rem;
+    }
+
+    .countdown-circle {
+        position: relative;
+        width: 34px; height: 34px;
+    }
+
+    .countdown-circle svg {
+        transform: rotate(-90deg);
+    }
+
+    .countdown-circle .bg { stroke: #e0e0e0; }
+    .countdown-circle .fg {
+        stroke: #4CAF50;
+        stroke-linecap: round;
+        transition: stroke-dashoffset 1s linear;
+    }
+
+    .countdown-num {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.85rem;
+        font-weight: 700;
+        color: #333;
+    }
+
+    /* Modal buttons */
+    .modal-btn-row {
+        display: flex;
+        gap: 12px;
+        justify-content: center;
+    }
+
+    .modal-btn {
+        flex: 1;
+        font-size: clamp(0.9rem, 2vw, 1.1rem);
+        padding: clamp(10px, 2vw, 12px) 0;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: 0.15s;
+    }
+
+    .modal-btn:active { transform: scale(0.97); }
+
+    .btn-confirm { background: #4CAF50; color: #fff; }
+    .btn-confirm:active { background: #388E3C; }
+    .btn-cancel  { background: #eee; color: #555; }
+    .btn-cancel:active  { background: #ddd; }
+    .btn-ok      { background: #4CAF50; color: #fff; min-width: 120px; flex: none; }
+
+    /* Result modal warning/error colours */
+    .modal--warning .modal-icon { color: #FF9800; }
+    .modal--error   .modal-icon { color: #f44336; }
+    .modal--success .modal-icon { color: #4CAF50; }
+
+    .modal--warning .btn-ok { background: #FF9800; }
+    .modal--error   .btn-ok { background: #f44336; }
+
+    /* Info-only modal (already done / notice) — no confirm needed */
+    #infoOverlay .modal { max-width: 400px; }
+    .info-progress-wrap {
+        height: 5px;
+        background: #eee;
+        border-radius: 3px;
+        margin: 14px 0 18px;
+        overflow: hidden;
+    }
+    .info-progress-bar {
+        height: 100%;
+        border-radius: 3px;
+        background: #4CAF50;
+        width: 100%;
+        transition: width linear;
+    }
+
+    /* Break-out time callout inside confirm modal */
+    .breakout-time-box {
+        background: #fff3e0;
+        border-left: 4px solid #dfc039;
+        border-radius: 8px;
+        padding: 10px 12px;
+        margin: 6px 0 10px;
+        text-align: left;
+        font-size: 0.95rem;
+        color: #5d4037;
+    }
+    .breakout-time-box strong { color: #e65100; font-size: 1.05rem; }
+
+    /* Lock overlay */
+    #lockOverlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,0.6);
+        display: none;
+        justify-content: center;
+        align-items: center;
+        z-index: 10000;
+    }
+
+    #lockBox {
+        background: #fff;
+        padding: 30px;
+        border-radius: 16px;
+        width: 80%;
+        max-width: 400px;
+        text-align: center;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+
+    #lockBox .lock-icon { font-size: 2.5rem; margin-bottom: 12px; }
+    #lockBox p { font-size: 1.15rem; color: #444; line-height: 1.5; }
+
+    /* Small phones: 320px - 480px */
+    @media (max-width: 480px) {
+        html, body { align-items: flex-start; padding: 10px; }
+        .container { margin-top: 15px; width: 100%; max-width: 100%; }
+        .display { height: 50px; font-size: 1.5rem; letter-spacing: 6px; margin-bottom: 12px; padding: 0 10px; }
+        .keypad { gap: 6px; }
+        .key { font-size: 1.5rem; width: 120px; border-radius: 12px; }
+        .actions { gap: 10px; margin-top: 12px; }
+        .action-btn { font-size: 1rem; padding: 10px 0; }
+        .app-icon { width: 70px; margin-bottom: 3px; }
+        .signin-text { font-size: 1rem; }
+        .modal { width: 95%; padding: 20px 16px 16px; }
+        .modal-icon { font-size: 2rem; }
+        .modal-title { font-size: 0.95rem; }
+        .modal-message { font-size: 1.05rem; }
+        .option-btn { font-size: 1.1rem; padding: 12px 0; }
+        .expand-arrow-btn { width: 45px; height: 45px; font-size: 1.2rem; }
+    }
+
+    /* Medium phones: 481px - 768px */
+    @media (min-width: 481px) and (max-width: 768px) {
+        html, body { align-items: flex-start; padding: 10px; }
+        .container { margin-top: 20px; max-width: 100%; width: 95vw; }
+        .display { height: 55px; font-size: 1.8rem; letter-spacing: 7px; margin-bottom: 14px; }
+        .keypad { gap: 8px; }
+        .key { font-size: 1.8rem; width: 140px; border-radius: 13px; }
+        .actions { gap: 11px; margin-top: 14px; }
+        .action-btn { font-size: 1.15rem; padding: 11px 0; }
+        .app-icon { width: 80px; margin-bottom: 4px; }
+        .signin-text { font-size: 1.05rem; }
+        .modal { width: 90%; max-width: 450px; padding: 24px 20px 20px; }
+        .modal-btn { font-size: 1rem; }
+        .option-btn { font-size: 1.2rem; padding: 13px 0; }
+        .expand-arrow-btn { width: 48px; height: 48px; font-size: 1.3rem; }
+    }
+
+    /* Tablets & larger phones: 769px - 1024px */
+    @media (min-width: 769px) and (max-width: 1024px) {
+        html, body { align-items: flex-start; }
+        .container { margin-top: 30px; max-width: 560px; }
+        .display { height: 60px; font-size: 2.1rem; letter-spacing: 8px; margin-bottom: 16px; }
+        .keypad { gap: 10px; }
+        .key { font-size: 2.1rem; width: 155px; border-radius: 14px; }
+        .actions { gap: 13px; margin-top: 16px; }
+        .action-btn { font-size: 1.35rem; padding: 13px 0; }
+        .app-icon { width: 95px; margin-bottom: 5px; }
+        .signin-text { font-size: 1.12rem; }
+        .modal { max-width: 470px; padding: 26px 22px 22px; }
+        .modal-btn { font-size: 1.05rem; padding: 13px 0; }
+        .option-btn { font-size: 1.35rem; }
+        .expand-arrow-btn { width: 50px; height: 50px; }
+    }
+
+    /* Large desktop: 1025px+ */
+    @media (min-width: 1025px) {
+        html, body { align-items: center; }
+        .container { margin-top: 0; }
+        .display { font-size: 2.3rem; }
+        .keypad { gap: 12px; }
+        .key { font-size: 2.3rem; width: 170px; }
+    }
+   
+    /* Break In expand button */
+    .breakin-wrapper {
+        position: relative;
+    }
+
+    /* Navigation carousel section */
+    .carousel-container {
+        display: flex;
+        gap: clamp(8px, 2vw, 12px);
+        align-items: stretch;
+        justify-content: center;
+        margin-top: clamp(8px, 2vw, 14px);
+    }
+
+    .carousel-arrow {
+        width: clamp(50px, 12vw, 70px);
+        border: none;
+        border-radius: clamp(12px, 2vw, 16px);
+        background: #262729;
+        color: white;
+        font-size: clamp(2rem, 6vw, 5rem);
+        cursor: pointer;
+        transition: 0.2s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        touch-action: manipulation;
+    }
+
+    .carousel-arrow:active {
+        background: #1a1a1c;
+        transform: scale(0.95);
+    }
+
+    .carousel-arrow:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+
+    .carousel-buttons {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: clamp(8px, 2vw, 12px);
+        flex: 1;
+        min-width: 0;
+    }
+
+    .carousel-buttons .action-btn {
+        width: 100%;
+        height: 100%;
+        min-height: clamp(60px, 15vw, 90px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 600;
+    }
+
+    .breakin-row {
+        display: flex;
+        gap: 16px;
+        align-items: center;
+    }
+
+    .breakin-row .action-btn {
+        flex: 1;
+    }
+
+    .arrow-btn {
+      width: clamp(50px, 12vw, 70px);
+      border: none;
+      border-radius: clamp(12px, 2vw, 16px);
+      background: #262729;
+      color: white;
+      font-size: clamp(1.5rem, 4vw, 2.2rem);
+      cursor: pointer;
+      transition: 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      touch-action: manipulation;
+    }
+
+    .arrow-btn:active {
+        background: #1a1a1c;
+        transform: scale(0.95);
+    }
+
+    .expand-arrow-btn {
+        width: clamp(45px, 10vw, 50px);
+        height: clamp(45px, 10vw, 50px);
+        background-color: #9c27b0;
+        border: none;
+        border-radius: clamp(10px, 2vw, 12px);
+        color: white;
+        font-size: clamp(1.2rem, 2.5vw, 1.5rem);
+        cursor: pointer;
+        transition: 0.2s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+    }
+
+    /* Options panel */
+    .breakin-options {
+        display: none;
+        flex-direction: column;
+        gap: 10px;
+        margin-top: 5px;
+        margin-bottom: 10px;
+    }
+
+    /* Hide main actions when options are shown */
+    .actions.hidden {
+        display: none;
+    }
+
+    /* .option-btn {
+        font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+        padding: clamp(12px, 2vw, 15px) 0;
+        border: none;
+        border-radius: 12px;
+        background-color: #9c27b0;
+        color: white;
+        cursor: pointer;
+        transition: 0.1s;
+    } */
+
+    /* .option-btn:active { transform: scale(0.97); } */
+
+    .option-btn.option1 { background-color: #1976d2; }
+    .option-btn.option1:active { background-color: #1565c0; }
+    .option-btn.option2 { background-color: #d32f2f; }
+    .option-btn.option2:active { background-color: #c62828; }
+    .option-btn.option3 { background-color: #00796b; }
+    .option-btn.option3:active { background-color: #004d40; }
+
+
+    /* .arrow-side {
+      display: flex;
+     
+    } */
+    
+</style>
+</head>
+<body>
+<!-- Key pad layout -->
+<div class="container">
+    <div class="signin-container">
+        <img src="img/needs_icon.png" alt="App Icon" class="app-icon">
+        <div><span id="clock">Loading...</span></div>
+        <div class="signin-text" id="signinText">Please Enter Your Clock-in PIN</div>
+    </div>
+    <div class="display" id="display">Enter your PIN</div>
+                <div class="keypad">
+                    <button class="key" onclick="pressNumber(1)">1</button>
+                    <button class="key" onclick="pressNumber(2)">2</button>
+                    <button class="key" onclick="pressNumber(3)">3</button>
+                    <button class="key" onclick="pressNumber(4)">4</button>
+                    <button class="key" onclick="pressNumber(5)">5</button>
+                    <button class="key" onclick="pressNumber(6)">6</button>
+                    <button class="key" onclick="pressNumber(7)">7</button>
+                    <button class="key" onclick="pressNumber(8)">8</button>
+                    <button class="key" onclick="pressNumber(9)">9</button>
+                    <button class="key clear-key" onclick="clearDisplay()">C</button>
+                    <button class="key zero" onclick="pressNumber(0)">0</button>
+                    <button class="key delete-key" onclick="deleteLast()">⌫</button>
+                </div>
+
+                <div class="carousel-container" id="mainActions">
+                    <button class="carousel-arrow" id="prevBtn" onclick="handlePrevPage()">‹</button>
+                    <div class="carousel-buttons" id="buttonContainer">
+                        <button class="action-btn signin-btn" id="signinBtn" onclick="initiateAction('signin')">Sign In</button>
+                        <button class="action-btn signout-btn" id="signoutBtn" onclick="initiateAction('signout')">Sign Out</button>
+                        <button class="action-btn" id="breakOutBtn" style="background:#dfc039" onclick="initiateAction('breakout')">Break Out</button>
+                        <button class="action-btn" id="breakInBtn" style="background:#86df12" onclick="initiateAction('breakin')">Break In</button>
+                    </div>
+                    <button class="carousel-arrow" id="nextBtn" onclick="handleNextPage()">›</button>
+                </div>
+
+                <div class="carousel-container" id="breakinOptions" style="display: none;">
+                    <button class="carousel-arrow" id="prevBtn2" onclick="handlePrevPage()">‹</button>
+                    <div class="carousel-buttons">
+                        <button class="action-btn" id="sickBtn" style="background:#1976d2" onclick="initiateAction('sick')">Sick</button>
+                        <button class="action-btn" id="departBtn" style="background:#d32f2f" onclick="initiateAction('depart')">Depart</button>
+                        <button class="action-btn" id="arriveBtn" style="background:#00796b" onclick="initiateAction('arrive')">Arrive</button>
+                        <button class="action-btn" id="backBtn" style="background:#757575" onclick="handlePrevPage()">Back</button>
+                    </div>
+                    <button class="carousel-arrow" id="nextBtn2" onclick="handleNextPage()">›</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--Confirmation Modal -->
+<div id="confirmOverlay" class="modal-overlay">
+    <div class="modal">
+        <div class="modal-icon" id="confirmIcon">👤</div>
+        <div class="modal-title" id="confirmTitle">Confirm Action</div>
+
+        <div class="staff-info">
+            <div class="staff-name" id="confirmName"></div>
+            <div class="staff-shifts" id="confirmShifts"></div>
+        </div>
+
+        <div id="actionBadgeWrap" style="margin-bottom:6px">
+            <span class="action-label" id="actionBadge"></span>
+        </div>
+
+        <div class="countdown-wrap">
+            <div class="countdown-circle">
+                <svg width="34" height="34" viewBox="0 0 34 34">
+                    <circle class="bg" cx="17" cy="17" r="14" fill="none" stroke-width="3"/>
+                    <circle class="fg" id="countdownArc" cx="17" cy="17" r="14" fill="none" stroke-width="3"
+                        stroke-dasharray="87.96" stroke-dashoffset="0"/>
+                </svg>
+                <div class="countdown-num" id="countdownNum">3</div>
+            </div>
+            <span>Auto-confirm in <strong id="countdownText">5</strong>s</span>
+        </div>
+
+        <div class="modal-btn-row">
+            <button class="modal-btn btn-cancel" onclick="cancelConfirm()">Cancel</button>
+            <button class="modal-btn btn-confirm" onclick="doConfirm()">Confirm</button>
+        </div>
+    </div>
+</div>
+
+<!-- ── Result Modal ── -->
+<div id="resultOverlay" class="modal-overlay">
+    <div class="modal" id="resultModal">
+        <div class="modal-icon" id="resultIcon"></div>
+        <div class="modal-title" id="resultTitle"></div>
+        <div class="modal-message" id="resultMessage"></div>
+        <div class="modal-btn-row">
+            <button class="modal-btn btn-ok" id="resultOkBtn" onclick="closeResult()">OK</button>
+        </div>
+    </div>
+</div>
+
+<!-- ── Info Modal (already done / notice — no confirm needed) ── -->
+<div id="infoOverlay" class="modal-overlay">
+    <div class="modal" id="infoModal">
+        <div class="modal-icon" id="infoIcon"></div>
+        <div class="modal-title" id="infoTitle"></div>
+        <div class="modal-message" id="infoMessage"></div>
+        <div class="info-progress-wrap">
+            <div class="info-progress-bar" id="infoProgressBar"></div>
+        </div>
+        <div class="modal-btn-row">
+            <button class="modal-btn btn-ok" onclick="closeInfo()">Close</button>
+        </div>
+    </div>
+</div>
+
+<!-- ── Lock Overlay ── -->
+<div id="lockOverlay">
+    <div id="lockBox">
+        <div class="lock-icon">🔒</div>
+        <p id="lockMessage"></p>
+    </div>
+</div>
+
+<script>
+// ─────────────────────────────────────────────
+//  State
+// ─────────────────────────────────────────────
+const display    = document.getElementById('display');
+const signinBtn  = document.getElementById('signinBtn');
+const signoutBtn = document.getElementById('signoutBtn');
+const breakOutBtn = document.getElementById('breakOutBtn');
+const breakInBtn  = document.getElementById('breakInBtn');
+
+let input        = '';
+let maskTimer    = null;
+let countdownTimer = null;
+let pendingAction  = null;   // { operation, checkData }
+let confirming     = false;
+let breakinOptionsOpen = false;
+
+// ─────────────────────────────────────────────
+//  Keypad
+// ─────────────────────────────────────────────
+function pressNumber(num) {
+    input += num;
+    updateDisplay(num);
+    if (maskTimer) clearTimeout(maskTimer);
+    maskTimer = setTimeout(() => updateDisplay(), 1000);
+}
+
+function deleteLast() {
+    input = input.slice(0, -1);
+    updateDisplay();
+}
+
+function clearDisplay() {
+    input = '';
+    document.getElementById('display').textContent = 'Enter your PIN';
+}
+
+function updateDisplay(lastVisible = null) {
+    if (lastVisible !== null) {
+        display.textContent = '●'.repeat(input.length - 1) + lastVisible;
+    } else {
+        display.textContent = '●'.repeat(input.length);
+    }
+}
+
+// ─────────────────────────────────────────────
+//  Break In Options Toggle (Legacy - Now using Carousel)
+// ─────────────────────────────────────────────
+function toggleBreakInOptions() {
+    // Redirect to new carousel toggle
+    toggleCarousel();
+}
+
+function handleBreakInOption(option) {
+    // Map options to actions or handle as needed
+    const optionMap = {
+        'option1': 'arrive',
+        'option2': 'left',
+        'option3': 'other'
+    };
+    // Perform the action
+    // initiateAction(optionMap[option]);
+    console.log('Selected option:', option);
+    // Close options panel and return to main buttons
+    breakinOptionsOpen = false;
+    const optionsPanel = document.getElementById('breakinOptions');
+    const mainActions = document.querySelectorAll('.container > .actions.actions-two');
+    
+    mainActions.forEach(action => action.classList.remove('hidden'));
+    optionsPanel.classList.remove('show');
+}
+
+// ─────────────────────────────────────────────
+//  Action colours / labels
+// ─────────────────────────────────────────────
+const ACTION_META = {
+    signin:   { label: '🟢 Sign In',    color: '#4CAF50', icon: '✅', title: 'Sign In Confirmation' },
+    signout:  { label: '🔵 Sign Out',   color: '#2196F3', icon: '👋', title: 'Sign Out Confirmation' },
+    breakout: { label: '🟡 Break Out',  color: '#dfc039', icon: '☕', title: 'Break Out Confirmation' },
+    breakin:  { label: '🟣 Break In',   color: '#9c27b0', icon: '🔙', title: 'Break In Confirmation' },
+};
+
+// ─────────────────────────────────────────────
+//  Step 1 — Validate PIN, fetch info (no commit)
+// ─────────────────────────────────────────────
+function initiateAction(operation) {
+    updateSigninText(operation); // Update the prompt text
+
+    const passwordRegex = /^[0-9]{6}$/;
+    if (!input) {
+        showResult('⚠️', 'Notice', 'Please enter your Clock-in PIN!', 'warning');
+        return;
+    }
+    if (!passwordRegex.test(input)) {
+        showResult('⚠️', 'Notice', 'Please check your Clock-in PIN (6 digits required)!', 'warning');
+        return;
+    }
+
+    setAllButtons(true);
+
+    fetch('signin.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: 'act=check&operation=' + operation + '&pin=' + encodeURIComponent(input)
+    })
+    .then(r => r.json())
+    .then(data => {
+        setAllButtons(false);
+        if (!data.success) {
+            clearDisplay();
+            checkLock();
+            showInfo('ℹ️', 'Warnning', data.message, 'error');
+            return;
+        }
+        // Already done — just inform, no confirm needed
+        if (data.alreadyDone) {
+            clearDisplay();
+            showInfo('ℹ️', 'Warnning', data.message);
+            return;
+        }
+        // Show confirmation modal
+        pendingAction = { operation, pin: input, checkData: data };
+        showConfirm(operation, data);
+    })
+    .catch(() => {
+        setAllButtons(false);
+        showResult('❌', 'Error', 'Connection failed. Please contact HR.', 'error');
+    });
+}
+
+// ─────────────────────────────────────────────
+//  Confirm Modal
+// ─────────────────────────────────────────────
+function showConfirm(operation, data) {
+    const meta = ACTION_META[operation];
+
+    document.getElementById('confirmIcon').textContent   = meta.icon;
+    document.getElementById('confirmTitle').textContent  = meta.title;
+    document.getElementById('confirmName').textContent   = data.fullName;
+
+    // Build shifts HTML
+    const shiftsEl = document.getElementById('confirmShifts');
+    shiftsEl.innerHTML = '';
+
+    // For break-in: show the break-out time prominently at the top
+    if (operation === 'breakin' && data.breakOutTime) {
+        const boBox = document.createElement('div');
+        boBox.className = 'breakout-time-box';
+        boBox.innerHTML = `☕ Started break at <strong>${data.breakOutTime}</strong>`;
+        shiftsEl.appendChild(boBox);
+    }
+
+    if (data.schedules && data.schedules.length) {
+        data.schedules.forEach(s => {
+            const row = document.createElement('div');
+            row.className = 'shift-row';
+            row.innerHTML = `<div class="shift-dot" style="background:${meta.color}"></div>
+                             <span>${s.label}${s.status ? ' — <em>' + s.status + '</em>' : ''}</span>`;
+            shiftsEl.appendChild(row);
+        });
+    } else {
+        shiftsEl.textContent = 'No scheduled shifts today.';
+    }
+
+    // Warning note if any
+    if (data.note) {
+        const note = document.createElement('div');
+        note.style.cssText = 'margin-top:8px;font-size:0.88rem;color:#e65100;font-weight:600';
+        note.textContent = '⚠️ ' + data.note;
+        shiftsEl.appendChild(note);
+    }
+
+    const badge = document.getElementById('actionBadge');
+    badge.textContent    = meta.label;
+    badge.style.background = meta.color;
+
+    document.getElementById('confirmOverlay').style.display = 'flex';
+    confirming = true;
+    startCountdown();
+}
+
+function startCountdown() {
+    let remaining = 5;
+    const arc     = document.getElementById('countdownArc');
+    const numEl   = document.getElementById('countdownNum');
+    const textEl  = document.getElementById('countdownText');
+    const circumference = 87.96;
+
+    function tick() {
+        numEl.textContent  = remaining;
+        textEl.textContent = remaining;
+        arc.style.strokeDashoffset = circumference * (1 - remaining / remaining);
+        if (remaining <= 0) {
+            doConfirm();
+            return;
+        }
+        remaining--;
+        countdownTimer = setTimeout(tick, 1000);
+    }
+    tick();
+}
+
+function stopCountdown() {
+    if (countdownTimer) { clearTimeout(countdownTimer); countdownTimer = null; }
+}
+
+function cancelConfirm() {
+    stopCountdown();
+    confirming = false;
+    pendingAction = null;
+    document.getElementById('confirmOverlay').style.display = 'none';
+    clearDisplay();
+    setAllButtons(false);
+}
+
+// ─────────────────────────────────────────────
+//  Step 2 — Actually commit the action
+// ─────────────────────────────────────────────
+function doConfirm() {
+    stopCountdown();
+    if (!pendingAction || !confirming) return;
+    confirming = false;
+    document.getElementById('confirmOverlay').style.display = 'none';
+
+    const { operation, pin } = pendingAction;
+    pendingAction = null;
+
+    setAllButtons(true);
+
+    fetch('signin.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: 'act=sign&operation=' + operation + '&pin=' + encodeURIComponent(pin)
+    })
+    .then(r => r.json())
+    .then(data => {
+        setAllButtons(false);
+        clearDisplay();
+        checkLock();
+        // On success: silent reset — no extra modal
+        if (!data.success) {
+            showResult('❌', 'Error', data.message, 'error');
+        }
+    })
+    .catch(() => {
+        setAllButtons(false);
+        clearDisplay();
+        showResult('❌', 'Error', 'Connection failed. Please contact HR.', 'error');
+    });
+}
+
+// ─────────────────────────────────────────────
+//  Result Modal
+// ─────────────────────────────────────────────
+function showResult(icon, title, message, type) {
+    document.getElementById('resultIcon').textContent    = icon;
+    document.getElementById('resultTitle').textContent   = title;
+    document.getElementById('resultMessage').textContent = message;
+    const modal = document.getElementById('resultModal');
+    modal.className = 'modal modal--' + type;
+    document.getElementById('resultOverlay').style.display = 'flex';
+}
+
+function closeResult() {
+    document.getElementById('resultOverlay').style.display = 'none';
+}
+
+// ─────────────────────────────────────────────
+//  Info Modal (already done — no confirm, auto-close 5s)
+// ─────────────────────────────────────────────
+let infoAutoTimer = null;
+
+function showInfo(icon, title, message) {
+    document.getElementById('infoIcon').textContent    = icon;
+    document.getElementById('infoTitle').textContent   = title;
+    document.getElementById('infoMessage').textContent = message;
+    document.getElementById('infoOverlay').style.display = 'flex';
+
+    // Animate progress bar shrinking over 5s
+    const bar = document.getElementById('infoProgressBar');
+    bar.style.transition = 'none';
+    bar.style.width = '100%';
+    // Force reflow so transition starts fresh
+    bar.getBoundingClientRect();
+    bar.style.transition = 'width 3s linear';
+    bar.style.width = '0%';
+
+    if (infoAutoTimer) clearTimeout(infoAutoTimer);
+    infoAutoTimer = setTimeout(closeInfo, 3000);
+}
+
+function closeInfo() {
+    if (infoAutoTimer) { clearTimeout(infoAutoTimer); infoAutoTimer = null; }
+    document.getElementById('infoOverlay').style.display = 'none';
+    setAllButtons(false);
+}
+
+// ─────────────────────────────────────────────
+//  Helpers
+// ─────────────────────────────────────────────
+function updateSigninText(operation) {
+    const signinTextEl = document.getElementById('signinText');
+    switch (operation) {
+        case 'signin':
+            signinTextEl.textContent = 'Please Enter Your Clock-in PIN';
+            break;
+        case 'signout':
+            signinTextEl.textContent = 'Please Enter Your Clock-out PIN';
+            break;
+        case 'breakout':
+            signinTextEl.textContent = 'Please Enter Your Break PIN';
+            break;
+        case 'breakin':
+            signinTextEl.textContent = 'Please Enter Your Break-in PIN';
+            break;
+        default:
+            signinTextEl.textContent = 'Please Enter Your Clock-in PIN';
+    }
+}
+
+function setAllButtons(disabled) {
+    [signinBtn, signoutBtn, breakOutBtn, breakInBtn].forEach(b => b.disabled = disabled);
+}
+
+function getCookie(name) {
+    const value = '; ' + document.cookie;
+    const parts = value.split('; ' + name + '=');
+    if (parts.length === 2) return parts.pop().split(';').shift();
+    return null;
+}
+
+// ─────────────────────────────────────────────
+//  Lock check
+// ─────────────────────────────────────────────
+let lockInterval = null;
+
+function checkLock() {
+    const invalidCount = parseInt(getCookie('SignInvalid')) || 0;
+    const lockEndRaw   = getCookie('SignStopT');
+    const lockEndTime  = lockEndRaw ? new Date(decodeURIComponent(lockEndRaw).replace(' ', 'T')) : null;
+    const now          = new Date();
+
+    const lockOverlay = document.getElementById('lockOverlay');
+    const lockMessage = document.getElementById('lockMessage');
+
+    if (invalidCount >= 5 && lockEndTime && lockEndTime > now) {
+        lockOverlay.style.display = 'flex';
+        if (lockInterval) clearInterval(lockInterval);
+        lockInterval = setInterval(() => {
+            const remaining = Math.floor((lockEndTime - new Date()) / 1000);
+            if (remaining <= 0) {
+                clearInterval(lockInterval);
+                lockOverlay.style.display = 'none';
+                document.cookie = 'SignInvalid=; path=/; expires=Thu, 01 Jan 1970 00:00:00 UTC;';
+                document.cookie = 'SignStopT=; path=/; expires=Thu, 01 Jan 1970 00:00:00 UTC;';
+                return;
+            }
+            const m = Math.floor(remaining / 60), s = remaining % 60;
+            lockMessage.textContent = `Clock-in is temporarily locked for ${m}m ${s}s.\nPlease contact HR.`;
+        }, 1000);
+        // Immediate display
+        const remaining = Math.floor((lockEndTime - now) / 1000);
+        lockMessage.textContent = `Clock-in is temporarily locked for ${m}m ${s}s.\nPlease contact HR.`;
+    } else {
+        lockOverlay.style.display = 'none';
+    }
+}
+
+checkLock();
+
+// ─────────────────────────────────────────────
+//  Carousel Navigation
+// ─────────────────────────────────────────────
+function handlePrevPage() {
+    toggleCarousel();
+}
+
+function handleNextPage() {
+    toggleCarousel();
+}
+
+function toggleCarousel() {
+    const mainActions = document.getElementById('mainActions');
+    const breakinOptions = document.getElementById('breakinOptions');
+    
+    if (mainActions.style.display === 'none') {
+        // Show main, hide break-in options
+        mainActions.style.display = 'flex';
+        breakinOptions.style.display = 'none';
+        breakinOptionsOpen = false;
+    } else {
+        // Hide main, show break-in options
+        mainActions.style.display = 'none';
+        breakinOptions.style.display = 'flex';
+        breakinOptionsOpen = true;
+    }
+}
+</script>
+
+<!-- Server clock -->
+<script>
+let serverOffset = null;
+let clockInterval = null;
+const RESYNC_INTERVAL = 30 * 60 * 1000;
+
+function showClock() {
+    document.getElementById('clock').style.visibility = 'visible';
+}
+
+function hideClock() {
+    document.getElementById('clock').style.visibility = 'hidden';
+}
+
+function displayTime() {
+    if (serverOffset === null) return;
+    const correctedTime = new Date(Date.now() + serverOffset);
+    document.getElementById('clock').textContent = correctedTime.toLocaleTimeString('en-GB');
+}
+
+function syncServerTime() {
+    const localBefore = Date.now();
+
+    return fetch('servertime.php', { cache: 'no-store' })
+        .then(r => r.json())
+        .then(data => {
+            const localAfter = Date.now();
+            const networkLatency = (localAfter - localBefore) / 2;
+            const serverTime = new Date(data.datetime.replace(' ', 'T')).getTime();
+            serverOffset = (serverTime + networkLatency) - localAfter;
+        });
+}
+
+function init() {
+    hideClock();
+
+    syncServerTime()
+        .then(() => {
+            displayTime();
+            showClock();
+
+            clockInterval = setInterval(displayTime, 1000);
+            setInterval(syncServerTime, RESYNC_INTERVAL);
+
+            document.addEventListener('visibilitychange', () => {
+                if (document.visibilityState === 'visible') {
+                    hideClock(); // hide immediately on wake, before sync
+
+                    // Small delay to let the network stack wake up on iPad
+                    setTimeout(() => {
+                        syncServerTime()
+                            .then(() => {
+                                displayTime();
+                                showClock();
+                            })
+                            .catch(() => {
+                                // Network failed — retry once after 3s
+                                setTimeout(() => {
+                                    syncServerTime()
+                                        .then(() => {
+                                            displayTime();
+                                            showClock();
+                                        })
+                                        .catch(() => {
+                                            // Give up, show whatever we have
+                                            showClock();
+                                        });
+                                }, 3000);
+                            });
+                    }, 500); // 500ms for iPad network stack to wake
+                }
+            });
+        })
+        .catch(() => {
+            document.getElementById('clock').textContent = '⚠️ Failed to fetch time';
+            showClock();
+        });
+}
+
+init();
+</script>
+</body>
+</html>

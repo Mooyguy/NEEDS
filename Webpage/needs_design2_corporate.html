@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>N.E.E.D.S. Inc. — Design 2: Clean Corporate</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --white: #ffffff;
+    --off-white: #f7f8fc;
+    --surface: #ffffff;
+    --border: #e5e8f0;
+    --text: #1a1d2e;
+    --text-muted: #8890a8;
+    --accent: #2563eb;
+    --accent-light: #eff4ff;
+    --accent2: #f59e0b;
+    --danger: #ef4444;
+    --success: #10b981;
+    --purple: #7c3aed;
+    --sidebar: #1a1d2e;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'DM Sans', sans-serif; background:var(--off-white); color:var(--text); min-height:100vh; display:flex; }
+
+  /* SIDEBAR */
+  .sidebar {
+    width: 240px; min-height:100vh;
+    background: var(--sidebar);
+    display:flex; flex-direction:column;
+    position: fixed; left:0; top:0; bottom:0;
+    z-index:10;
+    flex-shrink:0;
+  }
+  .sidebar-logo {
+    padding: 28px 24px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .logo-name { font-family:'DM Serif Display'; font-size:24px; color:white; letter-spacing:2px; }
+  .logo-sub { font-size:11px; color:rgba(255,255,255,0.4); letter-spacing:1px; text-transform:uppercase; margin-top:2px; }
+  .sidebar-section { padding:20px 16px 8px; font-size:10px; color:rgba(255,255,255,0.3); letter-spacing:2px; text-transform:uppercase; }
+  .sidebar-nav { padding:8px; }
+  .nav-item {
+    display:flex; align-items:center; gap:12px;
+    padding:10px 12px; border-radius:8px;
+    color:rgba(255,255,255,0.6); font-size:14px; font-weight:500;
+    cursor:pointer; transition:all 0.2s; margin-bottom:2px;
+  }
+  .nav-item:hover { background:rgba(255,255,255,0.08); color:white; }
+  .nav-item.active { background:var(--accent); color:white; }
+  .nav-item .nav-icon { font-size:16px; width:20px; text-align:center; }
+  .nav-badge {
+    margin-left:auto; background:var(--accent2);
+    color:#fff; font-size:10px; font-weight:700;
+    padding:2px 7px; border-radius:10px; min-width:20px; text-align:center;
+  }
+  .sidebar-bottom {
+    margin-top:auto; padding:16px;
+    border-top:1px solid rgba(255,255,255,0.08);
+  }
+  .exit-nav {
+    display:flex; align-items:center; gap:10px;
+    padding:10px 12px; border-radius:8px;
+    color:rgba(255,100,100,0.8); font-size:14px; font-weight:500;
+    cursor:pointer; transition:all 0.2s;
+  }
+  .exit-nav:hover { background:rgba(239,68,68,0.15); color:#ef4444; }
+
+  /* MAIN */
+  .main { margin-left:240px; flex:1; min-height:100vh; }
+
+  /* TOPBAR */
+  .topbar {
+    background:var(--white); border-bottom:1px solid var(--border);
+    padding:16px 32px; display:flex; align-items:center; justify-content:space-between;
+    position:sticky; top:0; z-index:5;
+  }
+  .topbar-title { font-size:20px; font-weight:600; color:var(--text); }
+  .topbar-right { display:flex; align-items:center; gap:16px; }
+  .date-pill {
+    background:var(--off-white); border:1px solid var(--border);
+    padding:6px 14px; border-radius:20px; font-size:13px; color:var(--text-muted);
+  }
+  .user-pill {
+    display:flex; align-items:center; gap:8px;
+    background:var(--accent-light); border:1px solid rgba(37,99,235,0.2);
+    padding:6px 14px; border-radius:20px; font-size:13px; font-weight:500; color:var(--accent);
+  }
+  .user-avatar {
+    width:28px; height:28px; border-radius:50%;
+    background:var(--accent); color:white; font-size:12px; font-weight:700;
+    display:flex; align-items:center; justify-content:center;
+  }
+
+  /* CONTENT */
+  .content { padding:32px; }
+  .content-grid {
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap:16px;
+    margin-bottom:24px;
+  }
+
+  /* STAT CARDS */
+  .stat-card {
+    background:var(--white); border:1px solid var(--border);
+    border-radius:12px; padding:20px;
+    display:flex; align-items:center; gap:16px;
+    transition: all 0.2s;
+  }
+  .stat-card:hover { box-shadow:0 4px 20px rgba(0,0,0,0.08); transform:translateY(-1px); }
+  .stat-icon {
+    width:48px; height:48px; border-radius:10px;
+    display:flex; align-items:center; justify-content:center; font-size:22px;
+    flex-shrink:0;
+  }
+  .stat-icon.blue { background:var(--accent-light); }
+  .stat-icon.amber { background:#fffbeb; }
+  .stat-icon.red { background:#fef2f2; }
+  .stat-val { font-size:28px; font-weight:700; line-height:1; }
+  .stat-lbl { font-size:13px; color:var(--text-muted); margin-top:3px; }
+
+  /* ACTION CARDS */
+  .action-row { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-bottom:24px; }
+  .action-card {
+    background:var(--white); border:1px solid var(--border);
+    border-radius:12px; padding:24px; text-align:center;
+    cursor:pointer; transition:all 0.2s;
+  }
+  .action-card:hover { box-shadow:0 8px 24px rgba(0,0,0,0.1); transform:translateY(-2px); border-color:var(--accent); }
+  .action-card .a-icon { font-size:32px; margin-bottom:12px; }
+  .action-card .a-label { font-size:15px; font-weight:600; color:var(--text); }
+  .action-card .a-desc { font-size:12px; color:var(--text-muted); margin-top:4px; }
+
+  /* TOOLS GRID */
+  .tools-grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; margin-bottom:24px; }
+  .tool-card {
+    border-radius:12px; padding:22px; cursor:pointer;
+    transition:all 0.2s; position:relative; overflow:hidden;
+  }
+  .tool-card:hover { transform:translateY(-2px); box-shadow:0 8px 24px rgba(0,0,0,0.12); }
+  .tool-card.blue { background:linear-gradient(135deg,#2563eb,#1d4ed8); color:white; }
+  .tool-card.orange { background:linear-gradient(135deg,#f59e0b,#d97706); color:white; }
+  .tool-card .t-label { font-size:15px; font-weight:700; }
+  .tool-card .t-desc { font-size:12px; opacity:0.8; margin-top:4px; }
+  .tool-card .t-icon { font-size:28px; margin-bottom:12px; }
+
+  .notes-panel {
+    background:var(--white); border:1px solid var(--border);
+    border-radius:12px; padding:20px;
+  }
+  .notes-panel .np-title { font-size:13px; font-weight:600; color:var(--text-muted); text-transform:uppercase; letter-spacing:1px; margin-bottom:12px; }
+  .note-btn {
+    width:100%; padding:10px 14px; border-radius:8px;
+    border:1px solid var(--border); background:var(--off-white);
+    font-family:'DM Sans'; font-size:13px; font-weight:500; color:var(--text);
+    cursor:pointer; transition:all 0.2s; text-align:left; margin-bottom:8px;
+    display:flex; align-items:center; gap:8px;
+  }
+  .note-btn:hover { border-color:var(--accent); background:var(--accent-light); color:var(--accent); }
+
+  /* PORTAL BTNS */
+  .portal-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .portal-btn {
+    padding:14px; border-radius:10px; cursor:pointer;
+    text-align:center; font-size:13px; font-weight:600;
+    transition:all 0.2s;
+  }
+  .portal-btn.purple { background:#f5f3ff; border:1px solid rgba(124,58,237,0.2); color:var(--purple); }
+  .portal-btn.teal { background:#f0fdfa; border:1px solid rgba(16,185,129,0.2); color:#059669; }
+  .portal-btn:hover { transform:translateY(-1px); box-shadow:0 4px 12px rgba(0,0,0,0.1); }
+
+  /* ACTIVITY TABLE */
+  .activity-section { background:var(--white); border:1px solid var(--border); border-radius:12px; overflow:hidden; margin-bottom:24px; }
+  .activity-header { padding:18px 24px; border-bottom:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; }
+  .activity-title { font-size:15px; font-weight:600; }
+  .activity-grid-inner { display:grid; grid-template-columns:repeat(4,1fr); gap:0; }
+  .act-cell {
+    padding:18px 20px; border-right:1px solid var(--border);
+    display:flex; flex-direction:column; align-items:center; gap:6px;
+    cursor:pointer; transition:background 0.2s;
+  }
+  .act-cell:last-child { border-right:none; }
+  .act-cell:hover { background:var(--off-white); }
+  .act-num { font-size:28px; font-weight:700; }
+  .act-name { font-size:12px; color:var(--text-muted); font-weight:500; text-align:center; }
+  .act-pill {
+    padding:2px 10px; border-radius:10px;
+    font-size:10px; font-weight:700; text-transform:uppercase;
+  }
+  .pill-red { background:#fef2f2; color:#ef4444; }
+  .pill-amber { background:#fffbeb; color:#d97706; }
+  .pill-blue { background:#eff4ff; color:#2563eb; }
+  .pill-green { background:#f0fdf4; color:#16a34a; }
+  .pill-purple { background:#f5f3ff; color:#7c3aed; }
+
+  .status-footer {
+    padding:16px 24px; background:var(--sidebar);
+    border-radius:12px; display:flex; align-items:center; justify-content:space-between;
+  }
+  .sf-text { color:rgba(255,255,255,0.7); font-size:13px; }
+  .sf-text strong { color:var(--accent2); }
+  .sf-dot { width:8px; height:8px; border-radius:50%; background:#10b981; display:inline-block; margin-right:6px; }
+
+  @keyframes fadeIn { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
+  .content > * { animation: fadeIn 0.4s ease both; }
+  .content > *:nth-child(1) { animation-delay:0.05s; }
+  .content > *:nth-child(2) { animation-delay:0.1s; }
+  .content > *:nth-child(3) { animation-delay:0.15s; }
+  .content > *:nth-child(4) { animation-delay:0.2s; }
+  .content > *:nth-child(5) { animation-delay:0.25s; }
+</style>
+</head>
+<body>
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-name">N.E.E.D.S.</div>
+      <div class="logo-sub">Inc. Client Database</div>
+    </div>
+    <div class="sidebar-section">Main Menu</div>
+    <div class="sidebar-nav">
+      <div class="nav-item active"><span class="nav-icon">👥</span> View Clients</div>
+      <div class="nav-item"><span class="nav-icon">🔍</span> Search Clients</div>
+      <div class="nav-item"><span class="nav-icon">🚩</span> Flag</div>
+    </div>
+    <div class="sidebar-section">Tools</div>
+    <div class="sidebar-nav">
+      <div class="nav-item"><span class="nav-icon">🔧</span> Admin Toolbox</div>
+      <div class="nav-item"><span class="nav-icon">📂</span> My Caseload</div>
+      <div class="nav-item"><span class="nav-icon">📝</span> Notes</div>
+    </div>
+    <div class="sidebar-section">Tracking</div>
+    <div class="sidebar-nav">
+      <div class="nav-item"><span class="nav-icon">★</span> RAMP <span class="nav-badge">1</span></div>
+      <div class="nav-item"><span class="nav-icon">📈</span> EP Track <span class="nav-badge">46</span></div>
+      <div class="nav-item"><span class="nav-icon">↗</span> EP Referral <span class="nav-badge">28</span></div>
+      <div class="nav-item"><span class="nav-icon">🌉</span> Bridge <span class="nav-badge">6</span></div>
+    </div>
+    <div class="sidebar-bottom">
+      <div class="exit-nav"><span>⏻</span> Exit System</div>
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <div class="main">
+    <div class="topbar">
+      <div class="topbar-title">Welcome, Admin</div>
+      <div class="topbar-right">
+        <div class="date-pill">Thu, May 7, 2026</div>
+        <div class="user-pill">
+          <div class="user-avatar">A</div>
+          ADMIN
+        </div>
+      </div>
+    </div>
+
+    <div class="content">
+      <!-- STATS -->
+      <div class="content-grid">
+        <div class="stat-card">
+          <div class="stat-icon blue">📋</div>
+          <div><div class="stat-val" style="color:#2563eb">37</div><div class="stat-lbl">SWIS DOC Pending</div></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon amber">🕐</div>
+          <div><div class="stat-val" style="color:#d97706">14</div><div class="stat-lbl">Follow-up Reviews</div></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon red">👤</div>
+          <div><div class="stat-val" style="color:#2563eb">5</div><div class="stat-lbl">Staffs Online</div></div>
+        </div>
+      </div>
+
+      <!-- PRIMARY ACTIONS -->
+      <div class="action-row">
+        <div class="action-card">
+          <div class="a-icon">📄</div>
+          <div class="a-label">View Clients</div>
+          <div class="a-desc">Browse client records</div>
+        </div>
+        <div class="action-card">
+          <div class="a-icon">🔍</div>
+          <div class="a-label">Search Clients</div>
+          <div class="a-desc">Find specific clients</div>
+        </div>
+        <div class="action-card">
+          <div class="a-icon">🚩</div>
+          <div class="a-label">Flag</div>
+          <div class="a-desc">Manage flags & alerts</div>
+        </div>
+      </div>
+
+      <!-- TOOLS -->
+      <div class="tools-grid">
+        <div class="tool-card blue">
+          <div class="t-icon">🔧</div>
+          <div class="t-label">Administrator Toolbox</div>
+          <div class="t-desc">System management tools</div>
+        </div>
+        <div class="tool-card orange">
+          <div class="t-icon">📂</div>
+          <div class="t-label">My Caseload</div>
+          <div class="t-desc">Your assigned clients</div>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:12px;">
+          <div class="notes-panel" style="flex:1">
+            <div class="np-title">📝 Notes</div>
+            <button class="note-btn">➕ Add EP Note</button>
+            <button class="note-btn" style="margin-bottom:0">➕ Add SWIS Note</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- PORTAL BTNS -->
+      <div class="portal-grid" style="margin-bottom:24px;">
+        <div class="portal-btn purple">🏠 Manage r Portal</div>
+        <div class="portal-btn teal">⚙️ Admin Portal</div>
+      </div>
+
+      <!-- ACTIVITY -->
+      <div class="activity-section">
+        <div class="activity-header">
+          <div class="activity-title">Activity Tracking</div>
+          <span style="font-size:12px; color:var(--text-muted)">All queues</span>
+        </div>
+        <div class="activity-grid-inner">
+          <div class="act-cell">
+            <div class="act-num" style="color:#ef4444">0</div>
+            <div class="act-name">DOC Check</div>
+            <div class="act-pill pill-red">Clear</div>
+          </div>
+          <div class="act-cell">
+            <div class="act-num" style="color:#7c3aed">37</div>
+            <div class="act-name">SWIS DOC Check</div>
+            <div class="act-pill pill-purple">Pending</div>
+          </div>
+          <div class="act-cell">
+            <div class="act-num" style="color:#2563eb">14</div>
+            <div class="act-name">Follow-up Review</div>
+            <div class="act-pill pill-blue">Active</div>
+          </div>
+          <div class="act-cell">
+            <div class="act-num" style="color:#6b7280">0</div>
+            <div class="act-name">ESWIS DOC</div>
+            <div class="act-pill pill-green">Clear</div>
+          </div>
+        </div>
+        <div class="activity-grid-inner" style="border-top:1px solid var(--border);">
+          <div class="act-cell">
+            <div class="act-num" style="color:#d97706">1</div>
+            <div class="act-name">RAMP</div>
+            <div class="act-pill pill-amber">Needs Attn.</div>
+          </div>
+          <div class="act-cell">
+            <div class="act-num" style="color:#16a34a">46</div>
+            <div class="act-name">EP Track</div>
+            <div class="act-pill pill-green">Active</div>
+          </div>
+          <div class="act-cell">
+            <div class="act-num" style="color:#2563eb">28</div>
+            <div class="act-name">EP Referral</div>
+            <div class="act-pill pill-blue">In Progress</div>
+          </div>
+          <div class="act-cell">
+            <div class="act-num" style="color:#6b7280">6</div>
+            <div class="act-name">Bridge</div>
+            <div class="act-pill pill-amber">Active</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FOOTER -->
+      <div class="status-footer">
+        <div class="sf-text"><span class="sf-dot"></span>Currently <strong>5</strong> Staffs Are In Database</div>
+        <button style="background:rgba(239,68,68,0.15); border:1px solid rgba(239,68,68,0.3); color:#ef4444; padding:8px 24px; border-radius:8px; font-family:'DM Sans'; font-size:14px; font-weight:600; cursor:pointer;">⏻ Exit</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

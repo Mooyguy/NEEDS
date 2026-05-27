@@ -1,0 +1,363 @@
+<{include file="menu.html"}>
+<style>
+.department-card {
+  border: 1px solid #ddd;
+  transition: all 0.2s ease;
+  text-decoration: none !important;
+}
+
+.department-card:hover {
+  background-color: #f8f9fa;
+  border-color: #007bff;
+  box-shadow: 0 0 8px rgba(0, 123, 255, 0.6);
+}
+
+.department-card.active {
+  background-color: #007bff;
+  color: white;
+  border-color: #007bff;
+}
+table.dataTable tbody tr:hover {
+  background-color: #f2f2f2; 
+}
+.staff-name-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+}
+.staff-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: #fff;
+  flex-shrink: 0;
+  letter-spacing: 0.5px;
+}
+.staff-name-text {
+  font-weight: 600;
+}
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 14px;
+  color: #444;
+}
+.legend-color-box {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+}
+.hours-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 2px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.hours-badge.good {
+  background-color: none;
+  color: #155724;
+  border: none;
+}
+.shift-pill {
+  display: inline-block;
+  background-color: none;
+  color: #171718;
+  border: none;
+  border-radius: 2px;
+  padding: 3px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+#dataTable thead th {
+  background-color: #f0f4ff;
+  font-size: 13px;
+  font-weight: 700;
+  color: #555;
+  letter-spacing: 0.4px;
+  white-space: nowrap;
+  vertical-align: middle;
+  border-bottom: 2px solid #d0d9f0;
+}
+#dataTable tfoot th {
+  background-color: #f8f9fa;
+  font-size: 13px;
+  color: #555;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+#dataTable tbody td {
+  font-size: 13px;
+  color: #333;
+  padding: 9px 10px;
+  vertical-align: middle;
+}
+</style>
+                <!-- Begin Page Content -->
+                <div class="container-fluid">
+
+                    <!-- Page Heading -->
+                    <h1 class="h3 mb-2 text-gray-800">Attendance <{$date_title}></h1>
+                    <p class="mb-4">&nbsp;</p>
+
+                    <!-- DataTales Example -->
+                    <div class="card shadow mb-4">
+
+                      						<div class="card-header d-flex gap-2 py-3">
+
+                        <!-- <div class="card-header py-3"> -->
+                            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
+                                <input type="text" id="datePicker" placeholder="Select a date" class="form-control" style="max-width:200px;">
+                                <{if $ifLog eq 1}>
+                                <button type="button" class="btn btn-icon-split" id="excelButton" onclick="location.href='attendance_excel.php?date=<{$datestring}>';" style="background-color:#1D6F42;border-color:#1D6F42;color:#fff;">
+                                    <span class="icon text-white-50"><i class="fas fa-file-excel"></i></span>
+                                    <span class="text">Excel</span>
+                                </button>
+ 
+                                <{/if}>
+
+                            </div>
+                          
+                        </div>
+                        <div class="card-body p-2">
+                           <!--legend--->
+                          <div class="legend">
+                            <div class="legend-item"><div class="legend-color-box" style="background:<{$leave_color[1]}>"></div>Vacation</div>
+                            <div class="legend-item"><div class="legend-color-box" style="background:<{$leave_color[2]}>"></div>Sick</div>
+                            <div class="legend-item"><div class="legend-color-box" style="background:<{$leave_color[3]}>"></div>Family Day</div>
+                            <div class="legend-item"><div class="legend-color-box" style="background:<{$leave_color[0]}>;"></div>Off</div>
+                            <div class="legend-item"><div class="legend-color-box" style="background:<{$holiday_color}>;"></div>Holiday</div>
+                            <div class="legend-item"><div class="legend-color-box" style="background:<{$boardDay_color}>;"></div>Board Day</div>
+                            <div class="legend-item"><div class="legend-color-box" style="background:#FFF8DC;"></div>Without Sign in/Sign out</div>
+                            <div class="legend-item"><div class="legend-color-box" style="background:#ffdcfdef;"></div>Reminder(Schedule may be updated)</div>
+                          </div>
+                          <div class="card-header d-flex gap-2 py-3 ">
+                                <{foreach from=$department_array item=department}>
+                                <div onclick="location.href='attendance.php?department_id=<{$department.dp_id}>&date=<{$datestring}>'" class="card text-center department-card <{if $department_id eq $department.dp_id}>active<{/if}>"
+                                  data-department-id="<{$department.id}>"
+                                  style="width: 150px; cursor: pointer; border: 1px solid #ddd;">
+                                  <div class="card-body p-2">
+                                    <small class="card-title d-block"><{$department.department_name}></small>
+                                  </div>
+                                </div>
+                                <{/foreach}>
+                            </div>
+                         
+                            <!-- Table Search -->
+                            <div class="d-flex mb-2">
+                                <div class="input-group" style="max-width: 280px;">
+                                    <input type="text" id="dtSearchInput" class="form-control bg-light small" placeholder="Search...">
+                                    <div class="input-group-append">
+                                        <button class="btn btn-primary" id="dtSearchBtn" type="button">
+                                            <i class="fas fa-search fa-sm"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="table-responsive">
+                                <table class="table table-bordered dataTable" id="dataTable" width="100%" cellspacing="0" role="grid">
+                                    <thead>
+                                        <tr>
+                                            <th width="5%"><i class="fas fa-user"></i> Staff Name </th>
+                                            <th width="5%"><i class="fas fa-clock"></i> Shift Time </th>
+                                            <th width="5%"><i class="fas fa-clock"></i> Sign In/Out Time </th>
+                                            <th width="5%"><i class="fas fa-laptop"></i> Remote/Offsite </th>
+                                            <th width="5%"><i class="fas fa-comment"></i> Remark</th>
+                                            <th width="5%"><i class="fas fa-plane-departure"></i> Leave </th>
+                                            <th width="5%"><i class="fas fa-clock"></i> Total Hours </th>
+                                            <th width="5%"><i class="fas fa-exclamation-triangle"></i> Late</th>
+											<{if $ifAccess eq 1}>
+                                            <th width="5%"><i class="fas fa-cogs"></i> Operation</th>
+											<{/if}>
+                                        </tr>
+                                    </thead>
+                                    <tfoot>
+                                        <tr>
+                                          <th><i class="fas fa-user"></i> Staff Name </th>
+                                          <th><i class="fas fa-clock"></i> Shift Time </th>
+                                          <th><i class="fas fa-clock"></i> Sign In/Out Time </th>
+                                          <th><i class="fas fa-laptop"></i> Remote/Offsite </th>
+                                          <th><i class="fas fa-comment"></i> Remark</th>
+                                          <th><i class="fas fa-plane-departure"></i> Leave</th>
+                                          <th><i class="fas fa-clock"></i> Total Hours </th>
+                                          <th><i class="fas fa-exclamation-triangle"></i> Late</th>
+										  <{if $ifAccess eq 1}>
+                                            <th><i class="fas fa-cogs"></i> Operation</th>
+										  <{/if}>
+                                        </tr>
+                                    </tfoot>
+                                    <tbody>									<{section name=list loop=$attendance_array}>
+                                        <tr <{if $attendance_array[list].leave_id > 0 || $attendance_array[list].holiday_id >0 || $attendance_array[list].isoff eq 1}>style="background-color:<{$attendance_array[list].Hbgcolor}>"<{/if}>>
+											
+                                            <td class="name-cell" style="background-color: <{$attendance_array[list].bgcolor_warn}>;"><i class="fas fa-user"></i> <{$attendance_array[list].firstname}> <{$attendance_array[list].lastname}></td>
+											
+                                            <td>
+											<{if $attendance_array[list].isoff eq 1}>
+												<span class="shift-pill">OFF</span>
+											<{elseif $attendance_array[list].start_time neq '' && $attendance_array[list].end_time neq ''}>
+												<span class="shift-pill"><{$attendance_array[list].start_time}> – <{$attendance_array[list].end_time}></span>
+											<{/if}>
+											</td>
+                                            <td style="background-color: <{$attendance_array[list].bgcolor}>;" ><{if $attendance_array[list].signin_time neq '' && $attendance_array[list].signout_time neq ''}><{$attendance_array[list].signin_time}> - <{$attendance_array[list].signout_time}><{/if}>
+                                            <{if $attendance_array[list].showreviewbutton eq 1}>
+                                            <p>
+                                                <a href="attendance_review.php?id=<{$attendance_array[list].sch_id}>" class="btn btn-primary btn-sm btnModal"  data-bs-toggle="modal" data-bs-target="#ajaxModal">
+                                                <span class="text"><{if $attendance_array[list].ifreview eq 0}>Review<{else}>View Note<{/if}></span></a>
+                                            </p>
+                                            <{/if}>
+                                            </td>
+                                            <td><{$attendance_array[list].remote}> <{$attendance_array[list].offsite}></td>
+                                            <td>
+                                              <{if $attendance_array[list].holiday_id > 0}>
+                                               <{$attendance_array[list].holiday_title}>
+                                              <{/if}>
+                                              <{$attendance_array[list].remark}>
+											<{if $attendance_array[list].attendance_remark neq ''}>
+											<br /><{$attendance_array[list].attendance_remark}>
+											<{/if}>
+											</td>
+                                            <td><{if $attendance_array[list].leave_id > 0}>
+													<{$attendance_array[list].leave_name}>
+													<{if $attendance_array[list].leave_hours> 0}><{$attendance_array[list].leave_hours}> hours<{/if}>
+													
+												<{/if}>
+											</td>
+                                            <td><span class="hours-badge good"><i class="fas fa-check"></i> <{$attendance_array[list].hours}> h</span></td>
+                                            <td <{if $attendance_array[list].late>0}>style="background-color:<{if $attendance_array[list].late_waiver eq 0}>#FFD6D6<{else}>#d2f7cdff<{/if}>"<{/if}>><span class="font-weight-bold"><{$attendance_array[list].late}></span> minutes
+                                              <{if $attendance_array[list].late >0}>
+                                              <p>
+                                                <a href="attendance_reviewlate.php?id=<{$attendance_array[list].sch_id}>" class="btn btn-primary btn-sm btnModal"  data-bs-toggle="modal" data-bs-target="#ajaxModal">
+                                                <span class="text"><{if $attendance_array[list].nomakelate eq 0}>Exempt<{else}>View Note<{/if}></span></a>
+                                            </p>
+                                            <{/if}>
+                                            </td>
+											<{if $ifAccess eq 1}>
+                                            <td>
+											<!--{if ($attendance_array[list].leave_id eq 0 || $attendance_array[list].leave_id eq 2) && $attendance_array[list].holiday_id eq 0 }-->
+											<div style="display:flex;flex-direction:row;gap:4px;flex-wrap:nowrap;align-items:center;">
+                     <{if $attendance_array[list].ifedit eq 1}>
+											<a href="attendance_edit.php?id=<{$attendance_array[list].sch_id}>" class="btn btn-primary btn-icon-split btn-sm btnModal"  data-bs-toggle="modal" data-bs-target="#ajaxModal">
+                                        <span class="icon text-white-50">
+                                            <i class="fas fa-pen"></i>                                        </span>
+                                        <span class="text">Edit</span>                                    </a>
+                      <!--a href="attendance_detail.php?id=<{$attendance_array[list].sch_id}>" class="btn btn-primary btn-icon-split btn-sm btnModal"  data-bs-toggle="modal" data-bs-target="#ajaxModal">
+                                        <span class="icon text-white-50">
+                                            <i class="fas fa-eye"></i>                                        </span>
+                                        <span class="text">Detail</span>                                    </a-->
+                      <{/if}>
+                      <{if $ifLog eq 1}>
+                      <a href="attendance_log.php?id=<{$attendance_array[list].sch_id}>" class="btn btn-primary btn-icon-split btn-sm btnModal"  data-bs-toggle="modal" data-bs-target="#ajaxModal">
+                                          <span class="icon text-white-50">
+                                              <i class="fas fa-eye"></i>                                        </span>
+                                          <span class="text">Logs</span>                                    </a>
+                                          <{/if}>
+											</div>
+											<!--{/if}--> 
+											</td>
+											<{/if}>
+                                        </tr>
+									<{/section}>
+                                        
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                <!-- /.container-fluid -->
+<script>
+  const navType = performance.getEntriesByType("navigation")[0].type;
+var dtTable = $('#dataTable').DataTable({
+	  paging: false,
+	  responsive: true,
+    searching: true,
+    dom: 'lrtip',
+    order:[],
+    stateSave: true,
+    stateLoadParams: function (settings, data) {
+    if (navType !== 'reload') {
+      data.search.search = "";
+
+      if (data.columns) {
+        data.columns.forEach(col => {
+          col.search.search = "";
+        });
+      }
+    }
+  }
+
+});
+
+  // Wire custom search input to DataTable
+  $('#dtSearchInput').on('keyup', function() {
+    dtTable.search($(this).val()).draw();
+  });
+  $('#dtSearchBtn').on('click', function() {
+    dtTable.search($('#dtSearchInput').val()).draw();
+  });
+
+const today = new Date();
+flatpickr("#datePicker", {
+  dateFormat: "Y-m-d", 
+  defaultDate: "<{$datestring}>",
+  maxDate:today,
+  onChange: function(selectedDates, dateStr, instance) {
+    if (dateStr) {
+      // 
+      window.location.href = "attendance.php?date=" + dateStr + "&department_id=<{$department_id}>";
+    }
+  }
+});
+$(document).ready(function () {
+  var AVATAR_COLORS = ['#4f6ef7','#e96b6b','#30b67a','#f5a623','#9b59b6','#1abc9c','#e74c6b','#3498db','#e67e22','#16a085','#8e44ad','#2980b9','#c0392b','#27ae60','#d35400'];
+  function getInitials(name) {
+    var parts = name.trim().replace(/\(.*?\)/g, '').trim().split(/\s+/);
+    if (parts.length >= 2) return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+    return name.trim().slice(0, 2).toUpperCase();
+  }
+  function getAvatarColor(name) {
+    var code = 0;
+    for (var i = 0; i < name.length; i++) code += name.charCodeAt(i);
+    return AVATAR_COLORS[code % AVATAR_COLORS.length];
+  }
+
+  var lastText = "";
+  $(".name-cell").each(function () {
+    var currentText = $(this).text().trim();
+    if (currentText === lastText) {
+      // Hide text and remove top border
+      $(this).html("&nbsp;").css({
+        "border-top": "none",
+        "color": "transparent",
+        "background-color": "transparent"
+      });
+    } else {
+      lastText = currentText;
+      var initials = getInitials(currentText);
+      var color = getAvatarColor(currentText);
+      $(this).html('<div class="staff-name-cell"><div class="staff-avatar" style="background:' + color + '">' + initials + '</div><span class="staff-name-text">' + currentText + '</span></div>');
+    }
+  });
+});
+
+
+</script>
+ <{include file="footer.html"}>

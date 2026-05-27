@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>N.E.E.D.S. Inc. — Design 5: Soft Gradient</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;500;600;700;800;900&family=Nunito+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f0f2ff;
+    --surface: rgba(255,255,255,0.7);
+    --surface-solid: #ffffff;
+    --border: rgba(255,255,255,0.8);
+    --text: #1e1b4b;
+    --text-muted: #6675ad;
+    --indigo: #6366f1;
+    --violet: #8b5cf6;
+    --pink: #ec4899;
+    --sky: #0ea5e9;
+    --teal: #14b8a6;
+    --amber: #f59e0b;
+    --emerald: #10b981;
+    --red: #f43f5e;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height:100vh;
+  }
+  body::before {
+    content:''; position:fixed; inset:0;
+    background:
+      radial-gradient(ellipse 70% 60% at 10% 0%, rgba(99,102,241,0.15) 0%, transparent 55%),
+      radial-gradient(ellipse 50% 50% at 90% 10%, rgba(139,92,246,0.12) 0%, transparent 55%),
+      radial-gradient(ellipse 60% 50% at 50% 100%, rgba(236,72,153,0.08) 0%, transparent 60%);
+    pointer-events:none; z-index:0;
+  }
+  .app { position:relative; z-index:1; display:flex; min-height:100vh; }
+
+  /* SIDEBAR */
+  .sidebar {
+    width:220px; flex-shrink:0;
+    background:rgba(226, 213, 213, 0.6);
+    backdrop-filter:blur(20px);
+    border-right:1px solid rgba(255,255,255,0.8);
+    position:fixed; top:0; bottom:0; left:0;
+    display:flex; flex-direction:column;
+    box-shadow: 4px 0 20px rgba(99,102,241,0.06);
+  }
+  .sb-brand { padding:24px 20px; }
+  .sb-brand-name {
+    font-size:20px; font-weight:900; letter-spacing:2px;
+    background:linear-gradient(135deg, var(--indigo), var(--violet), var(--pink));
+    -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+  }
+  .sb-brand-sub { font-size:11px; color:var(--text-muted); margin-top:2px; }
+  .sb-divider { height:1px; background:linear-gradient(90deg, transparent, rgba(99,102,241,0.2), transparent); margin:0 16px; }
+  .sb-section { padding:16px 20px 6px; font-size:10px; color:var(--text-muted); font-weight:700; letter-spacing:2px; text-transform:uppercase; }
+  .sb-link {
+    display:flex; align-items:center; gap:10px;
+    padding:10px 16px 10px 20px; margin:2px 10px;
+    border-radius:12px; font-size:13px; font-weight:600; color:var(--text-muted);
+    cursor:pointer; transition:all 0.2s;
+  }
+  .sb-link:hover { background:rgba(99,102,241,0.08); color:var(--indigo); }
+  .sb-link.active { background:linear-gradient(135deg, rgba(99,102,241,0.15), rgba(139,92,246,0.1)); color:var(--indigo); }
+  .sb-badge { margin-left:auto; background:var(--indigo); color:white; font-size:10px; font-weight:700; padding:2px 8px; border-radius:20px; }
+  .sb-spacer { flex:1; }
+  .sb-user {
+    margin:12px; padding:14px; border-radius:14px;
+    background:linear-gradient(135deg, var(--indigo), var(--violet));
+    color:white; display:flex; align-items:center; gap:10px;
+  }
+  .sb-avatar { width:34px; height:34px; border-radius:50%; background:rgba(255,255,255,0.25); display:flex; align-items:center; justify-content:center; font-weight:700; font-size:14px; }
+  .sb-user-name { font-size:13px; font-weight:700; }
+  .sb-user-role { font-size:10px; opacity:0.7; }
+
+  /* MAIN */
+  .main { margin-left:220px; flex:1; display:flex; flex-direction:column; }
+
+  /* TOPBAR */
+  .topbar {
+    background:rgba(255,255,255,0.7); backdrop-filter:blur(20px);
+    border-bottom:1px solid rgba(255,255,255,0.8);
+    padding:16px 28px; display:flex; align-items:center; justify-content:space-between;
+    position:sticky; top:0; z-index:5;
+    box-shadow:0 2px 20px rgba(99,102,241,0.05);
+  }
+  .topbar-left { }
+  .topbar-greeting { font-size:11px; color:var(--text-muted); text-transform:uppercase; letter-spacing:2px; }
+  .topbar-title { font-size:22px; font-weight:800; color:var(--text); }
+  .topbar-right { display:flex; align-items:center; gap:12px; }
+  .date-chip {
+    background:rgba(99,102,241,0.08); border:1px solid rgba(99,102,241,0.15);
+    padding:8px 16px; border-radius:20px; font-size:12px; font-weight:600; color:var(--indigo);
+  }
+  .exit-chip {
+    background:linear-gradient(135deg, var(--red), #f97316);
+    color:white; padding:8px 20px; border-radius:20px;
+    font-size:12px; font-weight:700; cursor:pointer; border:none;
+    font-family:'Nunito'; transition:all 0.2s; box-shadow:0 4px 12px rgba(244,63,94,0.3);
+  }
+  .exit-chip:hover { transform:translateY(-1px); box-shadow:0 6px 20px rgba(244,63,94,0.4); }
+
+  /* CONTENT */
+  .content { padding:28px; flex:1; display:flex; gap:24px; }
+  .content-main { flex:1; }
+  .activity-sidebar {
+    width:240px; flex-shrink:0;
+    background:rgba(255,255,255,0.7); backdrop-filter:blur(10px);
+    border:1px solid var(--border); border-radius:16px;
+    padding:20px; 
+    /* height:fit-content; */
+    position:sticky; top:100px;
+  }
+  .activity-sidebar .section-title { margin-bottom:16px; }
+
+  /* WELCOME CARD */
+  .welcome-card {
+    background:linear-gradient(135deg, var(--indigo) 0%, var(--violet) 60%, var(--pink) 100%);
+    border-radius:20px; padding:28px 32px; margin-bottom:24px;
+    display:flex; align-items:center; justify-content:space-between;
+    box-shadow:0 8px 32px rgba(99,102,241,0.25);
+    position:relative; overflow:hidden;
+  }
+  .welcome-card::before {
+    content:''; position:absolute; right:-30px; top:-30px;
+    width:180px; height:180px; border-radius:50%;
+    background:rgba(255,255,255,0.08);
+  }
+  .welcome-card::after {
+    content:''; position:absolute; right:80px; bottom:-50px;
+    width:130px; height:130px; border-radius:50%;
+    background:rgba(255,255,255,0.05);
+  }
+  .wc-text .wt-sub { font-size:12px; color:rgba(255,255,255,0.7); text-transform:uppercase; letter-spacing:2px; }
+  .wc-text .wt-title { font-size:28px; font-weight:900; color:white; margin-top:4px; }
+  .wc-stats { display:flex; gap:24px; position:relative; z-index:1; }
+  .wc-stat { text-align:center; background:rgba(255,255,255,0.15); backdrop-filter:blur(10px); padding:14px 20px; border-radius:14px; }
+  .wc-stat .ws-val { font-size:28px; font-weight:900; color:white; }
+  .wc-stat .ws-lbl { font-size:11px; color:rgba(255,255,255,0.7); margin-top:2px; }
+
+  /* QUICK ACTIONS */
+  .section-title { font-size:14px; font-weight:700; text-transform:uppercase; letter-spacing:2px; color:var(--text-muted); margin-bottom:14px; }
+  .actions-row { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-bottom:24px; }
+  .action-pill {
+    background:rgba(255,255,255,0.7); backdrop-filter:blur(10px);
+    border:1px solid var(--border); border-radius:16px;
+    padding:22px 16px; text-align:center; cursor:pointer;
+    transition:all 0.25s; box-shadow:0 2px 10px rgba(0,0,0,0.04);
+  }
+  .action-pill:hover { transform:translateY(-4px); box-shadow:0 12px 30px rgba(99,102,241,0.15); border-color:rgba(99,102,241,0.3); }
+  .ap-icon { font-size:32px; margin-bottom:10px; }
+  .ap-label { font-size:14px; font-weight:700; color:var(--text); }
+
+  /* CARD GRID */
+  .card-grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:14px; margin-bottom:24px; }
+  .glass-card {
+    background:rgba(15, 31, 36, 0.7); backdrop-filter:blur(10px);
+    border:1px solid var(--border); border-radius:16px; overflow:hidden;
+    box-shadow:0 2px 10px rgba(0,0,0,0.04); transition:all 0.25s;
+  }
+  .glass-card:hover { transform:translateY(-3px); box-shadow:0 10px 30px rgba(0,0,0,0.08); }
+  .gc-header { padding:16px 18px; display:flex; align-items:center; justify-content:space-between; }
+  .gc-icon { width:40px; height:40px; border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:18px; }
+  .gc-body { padding:4px 18px 18px; }
+  .gc-title { font-size:16px; font-weight:800; color:var(--text); }
+  .gc-desc { font-size:12px; color:var(--text-muted); margin-top:2px; }
+  .gc-action { margin-top:14px; padding:9px 16px; border-radius:10px; font-size:12px; font-weight:700; cursor:pointer; border:none; font-family:'Nunito'; transition:all 0.2s; width:100%; }
+
+  /* TOOL CARDS */
+  .tool-card-blue { background:linear-gradient(135deg, #1d4ed8, #3b82f6); }
+  .tool-card-blue .gc-icon { background:rgba(255,255,255,0.2); }
+  .tool-card-blue .gc-title, .tool-card-blue .gc-desc { color:white; }
+  .tool-card-blue .gc-desc { opacity:0.8; }
+  .tool-card-blue .gc-action { background:rgba(255,255,255,0.2); color:white; }
+  .tool-card-blue .gc-action:hover { background:rgba(255,255,255,0.3); }
+
+  .tool-card-orange { background:linear-gradient(135deg, #d97706, #f59e0b); }
+  .tool-card-orange .gc-icon { background:rgba(255,255,255,0.2); }
+  .tool-card-orange .gc-title, .tool-card-orange .gc-desc { color:white; }
+  .tool-card-orange .gc-desc { opacity:0.8; }
+  .tool-card-orange .gc-action { background:rgba(255,255,255,0.2); color:white; }
+  .tool-card-orange .gc-action:hover { background:rgba(255,255,255,0.3); }
+
+  /* NOTES CARD */
+  .notes-card-body { padding:14px 18px 18px; }
+  .note-row { display:flex; flex-direction:column; gap:8px; }
+  .note-btn {
+    padding:10px 14px; border-radius:10px;
+    background:linear-gradient(135deg, rgba(15, 15, 48, 0.08), rgba(35, 26, 58, 0.06));
+    border:1px solid rgba(99,102,241,0.15);
+    font-family:'Nunito'; font-size:13px; font-weight:700; color: white;
+    cursor:pointer; text-align:left; transition:all 0.2s;
+    display:flex; align-items:center; gap:8px;
+  }
+  .note-btn:hover { background:linear-gradient(135deg, rgba(99,102,241,0.15), rgba(139,92,246,0.12)); transform:translateX(2px); }
+
+  /* PORTAL */
+  /* .portal-row { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:24px; } */
+  .portal-row { gap:12px; margin-bottom:24px; }
+  .portal-pill {
+    padding:14px 16px; border-radius:14px;
+    text-align:center; font-size:13px; font-weight:700;
+    cursor:pointer; transition:all 0.25s; border:1px solid transparent;
+  }
+  .portal-pill.violet { background:linear-gradient(135deg, rgba(139,92,246,0.12),rgba(99,102,241,0.08)); border-color:rgba(139,92,246,0.2); color:rgb(43, 2, 43); }
+  .portal-pill.teal { background:linear-gradient(135deg, rgba(20,184,166,0.12),rgba(14,165,233,0.08)); border-color:rgba(20,184,166,0.2); color:teal; }
+  .portal-pill:hover { transform:translateY(-2px); box-shadow:0 6px 20px rgba(0,0,0,0.1); }
+
+  /* ACTIVITY ROW */
+  .activity-row { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:14px; }
+  .activity-row-2 { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:24px; }
+  .activity-sidebar .activity-row,
+  .activity-sidebar .activity-row-2 { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin-bottom:0; }
+  .act-pill {
+    background:rgba(255,255,255,0.7); backdrop-filter:blur(10px);
+    border:1px solid var(--border); border-radius:14px;
+    padding:16px 12px; text-align:center; cursor:pointer;
+    transition:all 0.25s; box-shadow:0 2px 8px rgba(0,0,0,0.04);
+    position:relative;
+  }
+  .ap-name{
+      font-size:10px; 
+      font-weight:700; 
+      text-transform:uppercase; 
+      letter-spacing:1px; 
+      color:var(--text-muted); 
+      margin-top:6px;
+  }
+  .act-pill:hover { transform:translateY(-3px); box-shadow:0 10px 24px rgba(0,0,0,0.1); }
+  .act-pill .ap-count { font-size:28px; font-weight:900; line-height:1; }
+  .act-pill  { font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:1px; color:var(--text-muted); margin-top:6px; }
+  .act-pill .ap-dot { width:8px; height:8px; border-radius:50%; margin:0 auto 8px; }
+  .activity-sidebar .act-pill { padding:12px 8px; }
+  .activity-sidebar .act-pill .ap-count { font-size:22px; }
+  .activity-sidebar .act-pill { font-size:12px; margin-top:4px;font-weight:600; }
+  .c-r .ap-dot { background:var(--red); } .c-r .ap-count { color:var(--red); }
+  .c-v .ap-dot { background:var(--violet); } .c-v .ap-count { color:var(--violet); }
+  .c-s .ap-dot { background:var(--sky); } .c-s .ap-count { color:var(--sky); }
+  .c-g .ap-dot { background:#94a3b8; } .c-g .ap-count { color:#94a3b8; }
+  .c-a .ap-dot { background:var(--amber); } .c-a .ap-count { color:var(--amber); }
+  .c-e .ap-dot { background:var(--emerald); } .c-e .ap-count { color:var(--emerald); }
+  .c-t .ap-dot { background:var(--teal); } .c-t .ap-count { color:var(--teal); }
+  .c-i .ap-dot { background:var(--indigo); } .c-i .ap-count { color:var(--indigo); }
+
+  /* FOOTER */
+  .footer-band {
+    background:rgba(255,255,255,0.7); backdrop-filter:blur(20px);
+    border-top:1px solid rgba(255,255,255,0.8);
+    padding:16px 28px; display:flex; align-items:center; justify-content:space-between;
+  }
+  .footer-text { font-size:13px; color:var(--text-muted); font-weight:600; }
+  .footer-text strong { color:var(--indigo); font-size:16px; }
+
+  @keyframes floatIn { from { opacity:0; transform:translateY(20px) scale(0.98); } to { opacity:1; transform:translateY(0) scale(1); } }
+  .content-main > * { animation: floatIn 0.5s cubic-bezier(0.16,1,0.3,1) both; }
+  .content-main > *:nth-child(1) { animation-delay:0.05s; }
+  .content-main > *:nth-child(2) { animation-delay:0.1s; }
+  .content-main > *:nth-child(3) { animation-delay:0.15s; }
+  .content-main > *:nth-child(4) { animation-delay:0.2s; }
+  .content-main > *:nth-child(5) { animation-delay:0.25s; }
+  .activity-sidebar { animation: floatIn 0.5s cubic-bezier(0.16,1,0.3,1) 0.3s both; }
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div class="sb-brand">
+      <div class="sb-brand-name">N.E.E.D.S.</div>
+      <div class="sb-brand-sub">Inc. Client Database</div>
+    </div>
+    <div class="sb-divider"></div>
+    <div class="sb-section">Navigation</div>
+    <div class="sb-link active">👥 View Clients</div>
+    <div class="sb-link">🔍 Search Clients</div>
+    <div class="sb-link">🚩 Flag</div>
+    <div class="sb-section">Tools</div>
+    <div class="sb-link">🔧 Admin Toolbox</div>
+    <div class="sb-link">📂 My Caseload</div>
+    <div class="sb-link">📝 Notes</div>
+    <div class="sb-section">Activity</div>
+    <div class="sb-link">⭐ RAMP <span class="sb-badge">1</span></div>
+    <div class="sb-link">📈 EP Track <span class="sb-badge">46</span></div>
+    <div class="sb-link">↗ EP Referral <span class="sb-badge">28</span></div>
+    <div class="sb-link">🌉 Bridge <span class="sb-badge">6</span></div>
+    <div class="sb-spacer"></div>
+    <div class="sb-user">
+      <div class="sb-avatar">A</div>
+      <div><div class="sb-user-name">Admin</div><div class="sb-user-role">System Admin</div></div>
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <div class="main">
+    <div class="topbar">
+      <div class="topbar-left">
+        <div class="topbar-greeting">Good Day</div>
+        <div class="topbar-title">Welcome, Admin 👋</div>
+      </div>
+      <div class="topbar-right">
+        <div class="date-chip">📅 Thu, May 7, 2026</div>
+        <button class="exit-chip">⏻ Exit</button>
+      </div>
+    </div>
+
+    <div class="content">
+      <div class="content-main">
+      <!-- WELCOME -->
+      <div class="welcome-card">
+        <div class="wc-text">
+          <div class="wt-sub">N.E.E.D.S. Inc.</div>
+          <div class="wt-title">Client Database</div>
+        </div>
+        <div class="wc-stats">
+          <div class="wc-stat"><div class="ws-val">5</div><div class="ws-lbl">Staffs Online</div></div>
+          <div class="wc-stat"><div class="ws-val">37</div><div class="ws-lbl">Pending</div></div>
+          <div class="wc-stat"><div class="ws-val">14</div><div class="ws-lbl">Reviews</div></div>
+        </div>
+      </div>
+
+      <!-- PRIMARY -->
+      <div class="section-title">Quick Actions</div>
+      <div class="actions-row">
+        <div class="action-pill"><div class="ap-icon">📄</div><div class="ap-label">View Clients</div></div>
+        <div class="action-pill"><div class="ap-icon">🔍</div><div class="ap-label">Search Clients</div></div>
+        <div class="action-pill"><div class="ap-icon">🚩</div><div class="ap-label">Flag</div></div>
+      </div>
+
+      <!-- TOOL CARDS -->
+      <div class="section-title">Tools & Management</div>
+      <div class="card-grid">
+        <div class="glass-card tool-card-blue">
+          <div class="gc-header"><div class="gc-icon">🔧</div></div>
+          <div class="gc-body">
+            <div class="gc-title">Admin Toolbox</div>
+            <div class="gc-desc">System management</div>
+            <button class="gc-action">Open Toolbox →</button>
+          </div>
+        </div>
+        <div class="glass-card tool-card-orange">
+          <div class="gc-header"><div class="gc-icon">📂</div></div>
+          <div class="gc-body">
+            <div class="gc-title">My Caseload</div>
+            <div class="gc-desc">Your client cases</div>
+            <button class="gc-action">View Cases →</button>
+          </div>
+        </div>
+        <div class="glass-card">
+          <div class="gc-header"><div class="gc-icon" style="background:rgba(12, 12, 26, 0.1); color:var(--indigo)">📝</div><span style="font-size:11px;font-weight:700;color:white;text-transform:uppercase;letter-spacing:1px;">Notes</span></div>
+          <div class="notes-card-body">
+            <div class="note-row">
+              <button class="note-btn" color="white">➕ Add EP Note</button>
+              <button class="note-btn" color="var(--indigo)">➕ Add SWIS Note</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PORTALS -->
+      <div class="section-title">Portals</div>
+      <div class="portal-row">
+        <div class="portal-pill violet">🏠 Manage  Portal</div>
+        <div class="portal-pill teal">⚙️ Admin Portal</div>
+      </div>
+      </div>
+
+      <!-- ACTIVITY SIDEBAR -->
+      <div class="activity-sidebar">
+        <div class="section-title">Activity Tracking</div>
+        <div class="activity-row">
+          <div class="act-pill c-r"><div class="ap-dot"></div><div class="ap-count">0</div><div class="ap-name">DOC Check</div></div>
+          <div class="act-pill c-v"><div class="ap-dot"></div><div class="ap-count">37</div><div class="ap-name">SWIS DOC</div></div>
+          <div class="act-pill c-s"><div class="ap-dot"></div><div class="ap-count">14</div><div class="ap-name">Follow Up</div></div>
+          <div class="act-pill c-g"><div class="ap-dot"></div><div class="ap-count">0</div><div class="ap-name">ESWIS DOC</div></div>
+        </div>
+        <div class="activity-row-2">
+          <div class="act-pill c-a"><div class="ap-dot"></div><div class="ap-count">1</div><div class="ap-name">RAMP</div></div>
+          <div class="act-pill c-e"><div class="ap-dot"></div><div class="ap-count">46</div><div class="ap-name">EP Track</div></div>
+          <div class="act-pill c-t"><div class="ap-dot"></div><div class="ap-count">28</div><div class="ap-name">EP Referral</div></div>
+          <div class="act-pill c-i"><div class="ap-dot"></div><div class="ap-count">6</div><div class="ap-name">Bridge</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-band">
+      <div class="footer-text">Currently <strong>5</strong> Staffs Are In Database</div>
+      <div style="display:flex; gap:8px; align-items:center;">
+        <div style="width:8px;height:8px;border-radius:50%;background:var(--emerald)"></div>
+        <span style="font-size:12px;color:var(--text-muted);font-weight:600;">System Active</span>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

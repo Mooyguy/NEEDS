@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Client Profile Dashboard - Mobile</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', sans-serif;
+            background: #f5f5f5;
+        }
+
+        body {
+            padding: 12px;
+        }
+
+        .mobile-frame {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 12px;
+            overflow: hidden;
+            max-width: 380px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            max-height: 900px;
+        }
+
+        .status-bar {
+            background: #f9f9f9;
+            padding: 8px 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 11px;
+            color: #666;
+            border-bottom: 1px solid #eee;
+        }
+
+        .mobile-header {
+            background: white;
+            padding: 14px 12px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .mobile-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: #d4e5ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 16px;
+            color: #1565c0;
+            flex-shrink: 0;
+        }
+
+        .mobile-header-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .mobile-name {
+            font-size: 16px;
+            font-weight: 600;
+            color: #222;
+            margin-bottom: 4px;
+        }
+
+        .mobile-meta {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 6px;
+        }
+
+        .mobile-status {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .mobile-badge {
+            font-size: 10px;
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+
+        .mobile-badge.success {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        .mobile-badge.warning {
+            background: #fff3e0;
+            color: #e65100;
+        }
+
+        .mobile-content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 12px;
+        }
+
+        .mobile-section {
+            background: white;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            overflow: hidden;
+        }
+
+        .mobile-section-header {
+            padding: 12px;
+            background: #f9f9f9;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            color: #222;
+        }
+
+        .mobile-section-header.collapsed {
+            border-bottom: none;
+        }
+
+        .mobile-section-content {
+            padding: 12px;
+            max-height: 2000px;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .mobile-section-content.collapsed {
+            max-height: 0;
+            padding: 0 12px;
+        }
+
+        .mobile-field {
+            margin-bottom: 12px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .mobile-field:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .mobile-label {
+            font-size: 11px;
+            color: #999;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+            font-weight: 600;
+        }
+
+        .mobile-value {
+            font-size: 14px;
+            font-weight: 600;
+            color: #222;
+        }
+
+        .mobile-value.empty {
+            color: #ccc;
+            font-style: italic;
+            font-weight: 400;
+        }
+
+        .mobile-family-card {
+            background: #f9f9f9;
+            border: 1px solid #eee;
+            border-radius: 6px;
+            padding: 10px;
+            margin-bottom: 10px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .mobile-family-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: #d4e5ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 11px;
+            color: #1565c0;
+            flex-shrink: 0;
+        }
+
+        .mobile-family-name {
+            font-size: 13px;
+            font-weight: 600;
+            color: #222;
+            margin-bottom: 2px;
+        }
+
+        .mobile-family-relation {
+            font-size: 11px;
+            color: #999;
+            margin-bottom: 4px;
+        }
+
+        .mobile-family-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+            font-size: 10px;
+        }
+
+        .mobile-family-detail-label {
+            color: #999;
+            margin-bottom: 1px;
+        }
+
+        .mobile-family-detail-value {
+            color: #222;
+            font-weight: 600;
+        }
+
+        .mobile-health-badge {
+            display: inline-block;
+            padding: 6px 10px;
+            background: #e8f5e9;
+            color: #2e7d32;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 600;
+            margin-right: 6px;
+            margin-bottom: 6px;
+        }
+
+        .mobile-health-badge.concern {
+            background: #fff3e0;
+            color: #e65100;
+        }
+
+        .mobile-consent-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #f0f0f0;
+            font-size: 13px;
+        }
+
+        .mobile-consent-item:last-child {
+            border-bottom: none;
+        }
+
+        .mobile-consent-label {
+            color: #222;
+            flex: 1;
+        }
+
+        .mobile-consent-indicator {
+            width: 24px;
+            height: 16px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            color: white;
+            font-weight: 600;
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        .mobile-bottom-nav {
+            display: flex;
+            gap: 0;
+            border-top: 1px solid #eee;
+            background: #f9f9f9;
+            height: 50px;
+        }
+
+        .mobile-nav-item {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            font-size: 11px;
+            color: #999;
+            border-top: 2px solid transparent;
+            transition: all 0.2s;
+        }
+
+        .mobile-nav-item.active {
+            color: #222;
+            border-top-color: #222;
+        }
+
+        .mobile-nav-item:active {
+            background: #f0f0f0;
+        }
+
+        .mobile-nav-icon {
+            font-size: 20px;
+            margin-bottom: 2px;
+        }
+
+        .scrollable-content {
+            max-height: 100%;
+            overflow-y: auto;
+        }
+
+        .scrollable-content::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .scrollable-content::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .scrollable-content::-webkit-scrollbar-thumb {
+            background: #ddd;
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body>
+    <div class="mobile-frame">
+        <!-- Status Bar -->
+        <div class="status-bar">
+            <div>9:41</div>
+            <div style="display: flex; gap: 4px;">
+                <span>📶</span>
+                <span>📡</span>
+                <span>🔋</span>
+            </div>
+        </div>
+
+        <!-- Mobile Header -->
+        <div class="mobile-header">
+            <div class="mobile-avatar">CS</div>
+            <div class="mobile-header-info">
+                <div class="mobile-name">Cullen Silva</div>
+                <div class="mobile-meta">File #4 · Age 19</div>
+                <div class="mobile-status">
+                    <div class="mobile-badge success">✓ Complete</div>
+                    <div class="mobile-badge warning">⚠ PR expires</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="mobile-content scrollable-content">
+
+            <!-- Personal Details Section -->
+            <div class="mobile-section">
+                <div class="mobile-section-header" onclick="toggleSection(event)">
+                    <span>👤 Personal details</span>
+                    <span style="font-size: 14px;">▼</span>
+                </div>
+                <div class="mobile-section-content">
+                    <div class="mobile-field">
+                        <div class="mobile-label">First language</div>
+                        <div class="mobile-value">Arabic</div>
+                    </div>
+                    <div class="mobile-field">
+                        <div class="mobile-label">Other languages</div>
+                        <div class="mobile-value">Hindi, English</div>
+                    </div>
+                    <div class="mobile-field">
+                        <div class="mobile-label">Official language preference</div>
+                        <div class="mobile-value">English</div>
+                    </div>
+                    <div class="mobile-field">
+                        <div class="mobile-label">Current school</div>
+                        <div class="mobile-value">Churchill High School</div>
+                    </div>
+                    <div class="mobile-field">
+                        <div class="mobile-label">Referred by</div>
+                        <div class="mobile-value">School Settlement Provider</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Family Members Section -->
+            <div class="mobile-section">
+                <div class="mobile-section-header" onclick="toggleSection(event)">
+                    <span>👥 Family (5)</span>
+                    <span style="font-size: 14px;">▼</span>
+                </div>
+                <div class="mobile-section-content">
+                    <!-- Maggie Silva -->
+                    <div class="mobile-family-card">
+                        <div class="mobile-family-avatar">MG</div>
+                        <div style="flex: 1;">
+                            <div class="mobile-family-name">Maggie Silva</div>
+                            <div class="mobile-family-relation">Parent/Guardian</div>
+                            <div class="mobile-family-details">
+                                <div><div class="mobile-family-detail-label">Age</div><div class="mobile-family-detail-value">46</div></div>
+                                <div><div class="mobile-family-detail-label">DOB</div><div class="mobile-family-detail-value">1977-06-10</div></div>
+                                <div><div class="mobile-family-detail-label">Gender</div><div class="mobile-family-detail-value">Female</div></div>
+                                <div><div class="mobile-family-detail-label">PR/UCI</div><div class="mobile-family-detail-value">12345678</div></div>
+                                <div><div class="mobile-family-detail-label">Entry</div><div class="mobile-family-detail-value">2016-05-20</div></div>
+                                <div><div class="mobile-family-detail-label">Country</div><div class="mobile-family-detail-value">India</div></div>
+                                <div><div class="mobile-family-detail-label">Immigration</div><div class="mobile-family-detail-value">PR (IMM)</div></div>
+                                <div><div class="mobile-family-detail-label">Language</div><div class="mobile-family-detail-value">Hindi</div></div>
+                                <div><div class="mobile-family-detail-label">Email</div><div class="mobile-family-detail-value">maggie.silva@email.com</div></div>
+                                <div><div class="mobile-family-detail-label">Phone</div><div class="mobile-family-detail-value">(555) 123-4567</div></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Greg Silva -->
+                    <div class="mobile-family-card">
+                        <div class="mobile-family-avatar">GS</div>
+                        <div style="flex: 1;">
+                            <div class="mobile-family-name">Greg Silva</div>
+                            <div class="mobile-family-relation">Sibling</div>
+                            <div class="mobile-family-details">
+                                <div><div class="mobile-family-detail-label">Age</div><div class="mobile-family-detail-value">45</div></div>
+                                <div><div class="mobile-family-detail-label">DOB</div><div class="mobile-family-detail-value">1979-11-22</div></div>
+                                <div><div class="mobile-family-detail-label">Gender</div><div class="mobile-family-detail-value">Male</div></div>
+                                <div><div class="mobile-family-detail-label">PR/UCI</div><div class="mobile-family-detail-value">12345679</div></div>
+                                <div><div class="mobile-family-detail-label">Entry</div><div class="mobile-family-detail-value">2016-05-20</div></div>
+                                <div><div class="mobile-family-detail-label">Country</div><div class="mobile-family-detail-value">India</div></div>
+                                <div><div class="mobile-family-detail-label">Immigration</div><div class="mobile-family-detail-value">PR (IMM)</div></div>
+                                <div><div class="mobile-family-detail-label">Language</div><div class="mobile-family-detail-value">Hindi</div></div>
+                                <div><div class="mobile-family-detail-label">Organization</div><div class="mobile-family-detail-value">Winnipeg Transit</div></div>
+                                <div><div class="mobile-family-detail-label">Phone</div><div class="mobile-family-detail-value">(555) 234-5678</div></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Cullen Silva -->
+                    <div class="mobile-family-card">
+                        <div class="mobile-family-avatar">CS</div>
+                        <div style="flex: 1;">
+                            <div class="mobile-family-name">Cullen Silva</div>
+                            <div class="mobile-family-relation">Self (Client)</div>
+                            <div class="mobile-family-details">
+                                <div><div class="mobile-family-detail-label">Age</div><div class="mobile-family-detail-value">19</div></div>
+                                <div><div class="mobile-family-detail-label">DOB</div><div class="mobile-family-detail-value">2006-09-04</div></div>
+                                <div><div class="mobile-family-detail-label">Gender</div><div class="mobile-family-detail-value">Male</div></div>
+                                <div><div class="mobile-family-detail-label">PR/UCI</div><div class="mobile-family-detail-value">12345676</div></div>
+                                <div><div class="mobile-family-detail-label">Entry</div><div class="mobile-family-detail-value">2019-01-01</div></div>
+                                <div><div class="mobile-family-detail-label">Country</div><div class="mobile-family-detail-value">India</div></div>
+                                <div><div class="mobile-family-detail-label">Immigration</div><div class="mobile-family-detail-value">BVOR</div></div>
+                                <div><div class="mobile-family-detail-label">Language</div><div class="mobile-family-detail-value">Arabic</div></div>
+                                <div><div class="mobile-family-detail-label">School</div><div class="mobile-family-detail-value">Churchill High</div></div>
+                                <div><div class="mobile-family-detail-label">Phone</div><div class="mobile-family-detail-value">(555) 345-6789</div></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Hank Silva -->
+                    <div class="mobile-family-card">
+                        <div class="mobile-family-avatar">HS</div>
+                        <div style="flex: 1;">
+                            <div class="mobile-family-name">Hank Silva</div>
+                            <div class="mobile-family-relation">Sibling</div>
+                            <div class="mobile-family-details">
+                                <div><div class="mobile-family-detail-label">Age</div><div class="mobile-family-detail-value">16</div></div>
+                                <div><div class="mobile-family-detail-label">DOB</div><div class="mobile-family-detail-value">2009-07-18</div></div>
+                                <div><div class="mobile-family-detail-label">Gender</div><div class="mobile-family-detail-value">Male</div></div>
+                                <div><div class="mobile-family-detail-label">PR/UCI</div><div class="mobile-family-detail-value">12345680</div></div>
+                                <div><div class="mobile-family-detail-label">Entry</div><div class="mobile-family-detail-value">2019-01-01</div></div>
+                                <div><div class="mobile-family-detail-label">Country</div><div class="mobile-family-detail-value">India</div></div>
+                                <div><div class="mobile-family-detail-label">Immigration</div><div class="mobile-family-detail-value">BVOR</div></div>
+                                <div><div class="mobile-family-detail-label">Language</div><div class="mobile-family-detail-value">Hindi</div></div>
+                                <div><div class="mobile-family-detail-label">School</div><div class="mobile-family-detail-value">Grant Park High</div></div>
+                                <div><div class="mobile-family-detail-label">Health</div><div class="mobile-family-detail-value">Mild asthma</div></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Health Section -->
+            <div class="mobile-section">
+                <div class="mobile-section-header" onclick="toggleSection(event)">
+                    <span>⚕️ Health & allergies</span>
+                    <span style="font-size: 14px;">▼</span>
+                </div>
+                <div class="mobile-section-content">
+                    <div class="mobile-field">
+                        <div class="mobile-label">Status</div>
+                        <div>
+                            <span class="mobile-health-badge">No allergies</span>
+                            <span class="mobile-health-badge">No dietary restrictions</span>
+                        </div>
+                    </div>
+                    <div class="mobile-field">
+                        <div class="mobile-label">Medical concerns</div>
+                        <div class="mobile-value">None reported</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Emergency Contact Section -->
+            <div class="mobile-section">
+                <div class="mobile-section-header" onclick="toggleSection(event)">
+                    <span>🚨 Emergency contact</span>
+                    <span style="font-size: 14px;">▼</span>
+                </div>
+                <div class="mobile-section-content">
+                    <div class="mobile-field">
+                        <div class="mobile-label">Name</div>
+                        <div class="mobile-value">Rachel Silva</div>
+                    </div>
+                    <div class="mobile-field">
+                        <div class="mobile-label">Relationship</div>
+                        <div class="mobile-value">Aunt</div>
+                    </div>
+                    <div class="mobile-field">
+                        <div class="mobile-label">Phone</div>
+                        <div class="mobile-value">(555) 234-5678</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Consents Section -->
+            <div class="mobile-section">
+                <div class="mobile-section-header" onclick="toggleSection(event)">
+                    <span>✓ Consents (8)</span>
+                    <span style="font-size: 14px;">▼</span>
+                </div>
+                <div class="mobile-section-content">
+                    <div class="mobile-consent-item">
+                        <span class="mobile-consent-label">Information exchange</span>
+                        <div class="mobile-consent-indicator">✓</div>
+                    </div>
+                    <div class="mobile-consent-item">
+                        <span class="mobile-consent-label">Media & publication</span>
+                        <div class="mobile-consent-indicator">✓</div>
+                    </div>
+                    <div class="mobile-consent-item">
+                        <span class="mobile-consent-label">Medical consent</span>
+                        <div class="mobile-consent-indicator">✓</div>
+                    </div>
+                    <div class="mobile-consent-item">
+                        <span class="mobile-consent-label">Field trips</span>
+                        <div class="mobile-consent-indicator">✓</div>
+                    </div>
+                    <div class="mobile-consent-item">
+                        <span class="mobile-consent-label">Media trips</span>
+                        <div class="mobile-consent-indicator">✓</div>
+                    </div>
+                    <div class="mobile-consent-item">
+                        <span class="mobile-consent-label">General consent</span>
+                        <div class="mobile-consent-indicator">✓</div>
+                    </div>
+                    <div class="mobile-consent-item">
+                        <span class="mobile-consent-label">Newsletter</span>
+                        <div class="mobile-consent-indicator">✓</div>
+                    </div>
+                    <div class="mobile-consent-item">
+                        <span class="mobile-consent-label">Medication admin</span>
+                        <div class="mobile-consent-indicator">✓</div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="height: 12px;"></div>
+        </div>
+
+        <!-- Bottom Navigation -->
+        <div class="mobile-bottom-nav">
+            <button class="mobile-nav-item active" onclick="switchMobileTab(event, 'profile')">
+                <div class="mobile-nav-icon">👤</div>
+                <span>Profile</span>
+            </button>
+            <button class="mobile-nav-item" onclick="switchMobileTab(event, 'family')">
+                <div class="mobile-nav-icon">👥</div>
+                <span>Family</span>
+            </button>
+            <button class="mobile-nav-item" onclick="switchMobileTab(event, 'docs')">
+                <div class="mobile-nav-icon">📄</div>
+                <span>Docs</span>
+            </button>
+            <button class="mobile-nav-item" onclick="switchMobileTab(event, 'more')">
+                <div class="mobile-nav-icon">⋯</div>
+                <span>More</span>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        function toggleSection(event) {
+            const header = event.currentTarget;
+            const content = header.nextElementSibling;
+            const icon = header.querySelector('span:last-child');
+
+            header.classList.toggle('collapsed');
+            content.classList.toggle('collapsed');
+
+            if (content.classList.contains('collapsed')) {
+                icon.textContent = '▶';
+            } else {
+                icon.textContent = '▼';
+            }
+        }
+
+        function switchMobileTab(event, tabName) {
+            document.querySelectorAll('.mobile-nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            event.currentTarget.classList.add('active');
+        }
+    </script>
+</body>
+</html>
